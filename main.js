@@ -9,9 +9,18 @@ for(const el of $$('[data-t]')) textRU[el.dataset.t]=el.textContent
 const textEN = {
   nav:'Navigation',menu:'Menu',about:'About',projects:'Projects',stack:'Stack',contacts:'Contact',
   story:'My story',hobbies:'Hobbies',storyTag:'// Career',storyTitle:'My story',
-  storyStart:'My first job as a software developer was at TDME, a manufacturing company.',
-  league:'Digital Economy League',storyLeague:'At the League, I worked on large CRM systems with complex business logic. I built their interfaces with Vue 3.',
-  media:'Media',today:'Now',storyNow:'I moved into media. Today I work on a team Kanban board and a player for live streams and recordings.',
+  crmTitle:'Sales CRM',crmLead:'At Digital Economy League I built a reusable CRM table. In this demo you can customize columns, filter deals and export the results to CSV. Open a deal to try both roles in a contract review.',
+  tdDates:'November 2021 – April 2024',tdName:'TDME · Morozov Trading House',
+  storyStart:'I started as a frontend developer at an electrical equipment manufacturer. I migrated PHP and jQuery interfaces to Vue, built the corporate portal and helped develop a logistics platform.',
+  tdMore:'We built a separate registration service for trade show visitors. I also worked on 1C, Telegram and WhatsApp integrations and SMS authentication.',
+  tdDetails:'Backend and infrastructure',tdServer:'I wrote Node.js services, maintained PHP and Symfony applications, and configured Linux servers and Nginx. My frontend stack included Vue 2 and 3, Nuxt 2 and 3, Vuex and Pinia.',
+  leagueDates:'April 2024 – May 2026',league:'Digital Economy League',
+  storyLeague:'I designed the frontend architecture of new features in a high-traffic CRM with more than 15 modules. I built a Vue 3 component library from scratch, documented it in Storybook and shared it across projects.',
+  tableImpact:'I built a reusable table with configurable columns, server-side pagination, sorting and filtering, and WebSocket exports. Development time for new screens fell by about 40–50%.',
+  leagueDetails:'Documents, maps and data',leagueFlow:'I designed a document workflow with role-based access, cached reference data in IndexedDB and displayed real-time updates in OpenStreetMap and Yandex Maps.',
+  leagueNet:'I built a request queue, automatic reconnection and error handling for WebSocket and STOMP. I wrote more than 100 unit and component tests with Vitest.',
+  tryCrm:'Try the CRM demo',mediaDates:'Since September 2026',media:'Media',today:'Now',storyNow:'I now work as a lead developer in media, building a team Kanban board and a player for live streams and recordings.',
+  seeRoute:'Explore the route',skip:'Skip to contact',driveHint:'Scroll or select a stop',
   hobbyTag:'// Hobbies',hobbyTitle:'Beyond code',driveTitle:'Road trips',
   driveText:'I love getting behind the wheel. My favorite drive takes me from Moscow to the Caspian Sea, then through Grozny to the spa towns of the North Caucasus.',
   route:'My favorite drive',moscow:'Moscow',volgograd:'Volgograd',elista:'Elista',makhachkala:'Makhachkala',grozny:'Grozny',kmv:'Caucasian Mineral Waters',
@@ -187,6 +196,7 @@ function setLanguage(code) {
   advance.textContent=t(['startTask','finishTask','again'][stage])
   playButton.setAttribute('aria-label',t(playing?'pause':'play'))
   try{localStorage.setItem('lang',lang)}catch{}
+  document.dispatchEvent(new Event('portfolio:language'))
 }
 $$('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)))
 try{ if(localStorage.getItem('lang')==='en')setLanguage('en') }catch{}

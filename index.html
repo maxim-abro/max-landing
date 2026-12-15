@@ -10,7 +10,10 @@
   <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="main.css">
   <script defer src="stack.js"></script>
+  <link rel="stylesheet" href="portfolio.css">
   <script defer src="main.js"></script>
+  <script defer src="crm.js"></script>
+  <script defer src="journey.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -74,6 +77,13 @@
     <section class="wrap content-block" id="projects">
       <p class="section-tag mono" data-t="demoTag">// Интерактивные демо</p>
       <h2 data-t="projects">Проекты</h2>
+      <article id="crm" aria-labelledby="crm-title">
+        <div class="case-intro">
+          <h3 id="crm-title" data-t="crmTitle">CRM для отдела продаж</h3>
+          <p data-t="crmLead">В «Лиге» я разработал универсальную таблицу для CRM. Здесь можно настроить колонки, отфильтровать сделки и выгрузить их в CSV. Открой сделку и попробуй согласовать договор в двух ролях.</p>
+        </div>
+        <div id="crm-demo"></div>
+      </article>
       <div class="demos">
         <div class="switcher" role="group" aria-label="Проекты" data-label="projects">
           <button class="project" data-project="board" aria-pressed="true" aria-controls="board">
@@ -129,22 +139,37 @@
       </div>
     </section>
     <section id="story" class="wrap content-block story" aria-labelledby="story-title">
-      <div>
+      <div class="story-heading">
         <p class="section-tag mono" data-t="storyTag">// Карьера</p>
         <h2 id="story-title" data-t="storyTitle">Моя история</h2>
       </div>
       <ol class="career">
         <li>
-          <h3>TDME</h3>
-          <p data-t="storyStart">Первую работу разработчиком я нашёл в производственной компании TDME.</p>
+          <div class="dates mono" data-t="tdDates">Ноябрь 2021 — апрель 2024</div>
+          <h3 data-t="tdName">TDME · Торговый Дом Морозова</h3>
+          <p data-t="storyStart">Я начал с фронтенда в компании, которая производит электротехнику. Переводил старые интерфейсы с PHP и jQuery на Vue, разрабатывал корпоративный портал и участвовал в создании логистической платформы.</p>
+          <p data-t="tdMore">Для посетителей выставок мы сделали сервис регистрации. Я подключал к приложениям 1С, Telegram и WhatsApp, а ещё реализовал вход по СМС.</p>
+          <details>
+            <summary data-t="tdDetails">Серверная часть и инфраструктура</summary>
+            <p data-t="tdServer">Писал сервисы на Node.js, дорабатывал приложения на PHP и Symfony, настраивал Linux-серверы и Nginx. На фронтенде работал с Vue 2 и 3, Nuxt 2 и 3, Vuex и Pinia.</p>
+          </details>
         </li>
         <li>
+          <div class="dates mono" data-t="leagueDates">Апрель 2024 — май 2026</div>
           <h3 data-t="league">Лига Цифровой Экономики</h3>
-          <p data-t="storyLeague">В «Лиге» я работал над крупными CRM-системами со сложной логикой. Интерфейсы для них писал на Vue 3.</p>
+          <p data-t="storyLeague">В «Лиге» я работал над высоконагруженной CRM, в которой было больше 15 модулей. Проектировал архитектуру новых функций и с нуля собрал библиотеку компонентов на Vue 3. Описал их в Storybook, а затем мы использовали библиотеку в нескольких проектах.</p>
+          <p data-t="tableImpact">Для разных модулей я сделал одну настраиваемую таблицу. Колонки можно было менять, сервер отвечал за пагинацию, сортировку и фильтры, а экспорт шёл через WebSocket. С этой таблицей разработка новых экранов занимала примерно на 40–50% меньше времени.</p>
+          <details>
+            <summary data-t="leagueDetails">Документы, карты и работа с данными</summary>
+            <p data-t="leagueFlow">Разработал систему согласования документов с правами по ролям. Настроил кэширование справочников в IndexedDB и отображение объектов в реальном времени на OpenStreetMap и Яндекс Картах.</p>
+            <p data-t="leagueNet">Для WebSocket и STOMP реализовал очередь запросов, переподключение и обработку ошибок. Написал больше 100 модульных и компонентных тестов на Vitest.</p>
+          </details>
+          <a class="try-crm" href="#crm" data-t="tryCrm">Попробовать демо CRM</a>
         </li>
         <li>
+          <div class="dates mono" data-t="mediaDates">С сентября 2026</div>
           <h3><span data-t="media">СМИ</span> <span class="mono today" data-t="today">Сейчас</span></h3>
-          <p data-t="storyNow">Теперь я в медиа. Разрабатываю канбан-доску для команды и плеер для работы с прямыми эфирами и записями.</p>
+          <p data-t="storyNow">Теперь я ведущий разработчик в медиа. Работаю над канбан-доской для команды и плеером для прямых эфиров и записей.</p>
         </li>
       </ol>
     </section>
@@ -156,31 +181,8 @@
           <div class="print"><img src="assets/road.svg" width="680" height="420" alt=""></div>
           <h3 data-t="driveTitle">Автопутешествия</h3>
           <p data-t="driveText">Люблю путешествовать за рулём. Мой любимый маршрут идёт из Москвы к Каспийскому морю, а оттуда через Грозный в Кавминводы.</p>
+          <a class="try-crm" href="#journey" data-t="seeRoute">Посмотреть маршрут</a>
         </article>
-        <div class="journey" role="group" aria-labelledby="route-name">
-          <h3 class="mono" id="route-name">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h8a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8"/></svg>
-            <span data-t="route">Мой любимый маршрут</span>
-          </h3>
-          <div class="roadmap">
-            <span aria-hidden="true" class="road-line">
-              <svg class="road-car" viewBox="0 0 44 22" fill="none">
-                <path d="M4 3Q13 1 26 2L38 4Q43 11 38 18L26 20Q13 21 4 19Q1 11 4 3Z" fill="#32645c" stroke="#88ffda" stroke-width="1.5"/>
-                <path d="M6 5 13 6V16L6 17ZM26 6 32 4Q36 11 32 18L26 16Z" fill="#081725"/>
-                <path d="M14 5H25V17H14Z" fill="#55efbe"/>
-                <path d="M3 5v4m0 4v4" stroke="#ff736e" stroke-width="2"/><path d="m39 5 1 4m0 4-1 4" stroke="#e5fffa" stroke-width="2"/>
-              </svg>
-            </span>
-            <ol>
-              <li data-t="moscow">Москва</li>
-              <li data-t="volgograd">Волгоград</li>
-              <li data-t="elista">Элиста</li>
-              <li data-t="makhachkala">Махачкала</li>
-              <li data-t="grozny">Грозный</li>
-              <li data-t="kmv">Кавказские Минеральные Воды</li>
-            </ol>
-          </div>
-        </div>
         <article class="interest">
           <div class="print"><img src="assets/racing.svg" width="680" height="420" alt=""></div>
           <h3 data-t="racingTitle">Формула-1</h3>
@@ -191,6 +193,41 @@
           <h3 data-t="gamesTitle">Видеоигры</h3>
           <p data-t="gamesText">Играю в World of Warcraft. Хочу написать свой аддон, чтобы собирать статистику персонажа и смотреть её на отдельном сайте.</p>
         </article>
+      </div>
+    </section>
+    <section class="journey" id="journey" aria-labelledby="route-name">
+      <div class="journey-pin">
+        <div class="journey-stage wrap">
+          <div class="route-header">
+            <h2 class="mono" id="route-name" data-t="route">Мой любимый маршрут</h2>
+            <a href="#contact" class="route-skip" data-t="skip">К контактам</a>
+          </div>
+          <div class="vista">
+            <div class="scenes" aria-hidden="true"></div>
+            <div class="city-card" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="route-track">
+            <div class="asphalt" aria-hidden="true"><div class="driven"></div>
+              <div class="car-marker">
+                <svg viewBox="0 0 96 40" fill="none">
+                  <defs>
+                    <linearGradient id="hood" x2="0" y2="1"><stop stop-color="#bfffea"/><stop offset=".22" stop-color="#44d9ad"/><stop offset=".7" stop-color="#13947e"/><stop offset="1" stop-color="#066c65"/></linearGradient>
+                    <linearGradient id="window" x2="1" y2=".6"><stop stop-color="#3c6873"/><stop offset="1" stop-color="#0b172a"/></linearGradient>
+                    <g id="rubber"><circle r="9" fill="#060815" stroke="#516477"/><circle r="5" stroke="#bceadf" stroke-width="1.6"/><path d="M-5 0H5M0-5V5" stroke="#647f85" stroke-width="2"/></g>
+                  </defs>
+                  <path d="M3 16 8 7l8-3 36-1 18 11 17 3 6 6-1 8-5 2H6l-4-4Z" fill="url(#hood)" stroke="#88ffda" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="m11 14 4-7h14v8zm22 1V7h16l14 9z" fill="url(#window)"/>
+                  <path d="M31 6v10m22-9 13 10M5 26h80" stroke="#0a534d" stroke-width="1.5"/>
+                  <path d="M15 1h34M3 31h86" stroke="#789f9d" stroke-width="2.5"/>
+                  <path d="M3 17h6v5H3z" fill="#fa6a65"/><path d="M84 21h7v4h-7z" fill="#fff5ce"/>
+                  <use href="#rubber" x="21" y="30"/><use href="#rubber" x="73" y="30"/>
+                </svg>
+              </div>
+            </div>
+            <div class="route-stops" role="group" data-label="route" aria-label="Мой любимый маршрут"></div>
+          </div>
+          <div class="route-hint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 7v3"/></svg><span data-t="driveHint">Листай страницу или выбери остановку</span></div>
+        </div>
       </div>
     </section>
     <section id="contact">
