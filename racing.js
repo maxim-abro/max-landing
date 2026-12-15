@@ -16,22 +16,42 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let lap, position = 0, speedFactor = 1, frame = 0, lastTick = 0, playing = false
 
-  // One fictional 4.2 km lap. Sample the centreline at equal distances.
+  // Spa-Francorchamps. Distances are measured along the projected SVG line
+  // and scaled to the official 7,004 m lap. These are simulated instruments.
+  const metres = 7004
+  const splits = [2136, 4999] // About 145 m before T5 and 48 m before T15.
+  const sections = [
+    [0, 'Start / Finish'], [125, 'La Source'], [795, 'Eau Rouge'],
+    [975, 'Raidillon'], [1280, 'Kemmel'], [2170, 'Les Combes'],
+    [2430, 'Malmedy'], [2730, 'Bruxelles'], [3040, 'Jacky Ickx'],
+    [3500, 'Pouhon'], [4180, 'Fagnes'], [4670, 'Campus'],
+    [4930, 'Paul Frère'], [5440, 'Blanchimont'], [6440, 'Bus Stop'],
+    [6760, 'Start / Finish']
+  ]
+  const sectionName = find('#track-section')
+  const distanceReadout = find('#lap-distance')
+  const sector = find('#sector')
+  const trail = find('#lap-trail')
+  const markers = [find('#car-dot'),find('#car-halo')]
+
   // Limit corner speed by curvature, then propagate braking backwards and
   // acceleration forwards across the finish line. All instruments share this clock.
   function simulateLap() {
-    const n = 720
+    const n = 1200
     const length = track.getTotalLength()
-    const step = 4200 / n
+    const step = metres / n
     const points = Array.from({length:n}, (_,i) => track.getPointAtLength(length*i/n))
     const at = i => points[(i+n)%n]
     const distance = (a,b) => Math.hypot(b.x-a.x,b.y-a.y)
-    const acceleration = v => Math.max(2, 14 - 12*(v/92)**2)
+    const acceleration = v => Math.max(1.5, 12 - 11*(v/92)**2)
     const speed = points.map((b,i) => {
       const a = at(i-6), c = at(i+6)
       const cross = Math.abs((b.x-a.x)*(c.y-b.y) - (b.y-a.y)*(c.x-b.x))
       const radius = distance(a,b)*distance(b,c)*distance(a,c)/(2*cross || 1e-8)
-      return Math.max(18,Math.min(92,Math.sqrt(32*radius*4200/length)))
+      const radiusMetres = radius*metres/length
+      // Approximate the extra grip in fast bends without overdriving hairpins.
+      const lateralLimit = Math.min(49, 18 + .22*radiusMetres)
+      return Math.max(18,Math.min(92,Math.sqrt(lateralLimit*radiusMetres)))
     })
     for (let pass=0; pass<2; pass++) {
       for(let i=n-1; i>=0; i--) {
@@ -57,7 +77,7 @@
         if(times[mid]<=time) lo=mid
         else hi=mid
       }
-      const fraction = (time-times[lo])/(times[hi]-times[lo])
+      const fraction = Math.min(1,(time-times[lo])/(times[hi]-times[lo]))
       const interpolate = values => values[lo]+(values[hi%n]-values[lo])*fraction
       const progress = (lo+fraction)/n
       const kmh = Math.round(interpolate(speed)*3.6)
@@ -65,7 +85,10 @@
       const gear = ratios.findIndex(limit=>kmh<=limit) + 1
       const rpm = Math.round(12400 * kmh / ratios[gear-1])
       const power = interpolate(pedals)
-      return { progress, kmh, gear, rpm, power, point:track.getPointAtLength(length*progress) }
+      // Reuse the sampled points instead of remeasuring every SVG curve each frame.
+      const p=at(lo), q=at(hi)
+      const point = {x:p.x+(q.x-p.x)*fraction, y:p.y+(q.y-p.y)*fraction}
+      return { progress, kmh, gear, rpm, power, point }
     }
     return {duration,length,sample}
   }
@@ -79,17 +102,20 @@
   }
   function drawLap() {
     const {progress,kmh,gear,rpm,power,point} = lap.sample(position)
-    for (const id of ['#car-dot','#car-halo']) {
-      const marker = find(id)
+    for (const marker of markers) {
       marker.setAttribute('cx',point.x)
       marker.setAttribute('cy',point.y)
     }
-    find('#lap-trail').style.strokeDasharray = (progress*lap.length)+' '+lap.length
+    trail.style.strokeDasharray = (progress*lap.length)+' '+lap.length
     find('#speed').textContent = kmh
     find('#gear').textContent = gear
     find('#rpm').textContent = rpm
     revs.style.width = (rpm/125)+'%'
-    find('#sector').textContent = 'S'+Math.min(3,Math.floor(progress*3)+1)
+    const travelled = Math.round(progress*metres)
+    const name = sections.findLast(([start])=>travelled>=start)[1]
+    sectionName.textContent = name==='Start / Finish' ? local('Старт / финиш',name) : name
+    sector.textContent = travelled<splits[0] ? 'S1' : travelled<splits[1] ? 'S2' : 'S3'
+    distanceReadout.textContent = travelled+' / '+metres+local(' м',' m')
     clock.textContent = timecode(position)
     pedal(gas,power)
     pedal(brake,-power)

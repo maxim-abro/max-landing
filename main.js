@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 const textRU = {
-  openRace:'Открыть телеметрию Формулы-1',dismiss:'Закрыть',command:'Команда',execute:'Выполнить',quick:'Быстрые команды',circuit:'Карта трассы',
+  openRace:'Открыть телеметрию Формулы-1',dismiss:'Закрыть',command:'Команда',execute:'Выполнить',quick:'Быстрые команды',circuit:'Схема трассы Спа-Франкоршам',
   lapPosition:'Позиция на круге',lapRate:'Скорость воспроизведения',restartLap:'В начало круга',
   nav:'Навигация',menu:'Меню',tech:'Технологии',reset:'Сбросить',canvas:'Анимация горного пейзажа',
   timeline:'Позиция видео',previous:'Предыдущий кадр',next:'Следующий кадр',play:'Воспроизвести',pause:'Пауза',
@@ -9,7 +9,7 @@ const textRU = {
 }
 for(const el of $$('[data-t]')) textRU[el.dataset.t]=el.textContent
 const textEN = {
-  openRace:'Open Formula 1 telemetry',dismiss:'Close',command:'Command',execute:'Run',quick:'Quick commands',circuit:'Circuit map',
+  openRace:'Open Formula 1 telemetry',dismiss:'Close',command:'Command',execute:'Run',quick:'Quick commands',circuit:'Spa-Francorchamps circuit map',
   lapPosition:'Lap position',lapRate:'Playback speed',restartLap:'Restart lap',
   telemetry:'Telemetry',reaction:'Reaction test',terminalTitle:'Terminal',secretLink:'Find Easter eggs',
   kmh:'km/h',gearLabel:'gear',gas:'Throttle',brake:'Brake',lapTime:'Lap time',simulated:'Simulation',
@@ -31,9 +31,10 @@ const textEN = {
   hobbyTag:'// Hobbies',hobbyTitle:'Beyond code',driveTitle:'Road trips',
   driveText:'I love getting behind the wheel. My favorite drive takes me from Moscow to the Caspian Sea, then through Grozny to the spa towns of the North Caucasus.',
   route:'My favorite drive',moscow:'Moscow',volgograd:'Volgograd',elista:'Elista',makhachkala:'Makhachkala',grozny:'Grozny',kmv:'Caucasian Mineral Waters',
-  racingTitle:'Formula 1',racingText:'I cheer for Red Bull Racing. I love races that go down to the last lap, where a single pit stop can decide the outcome.',
+  racingTitle:'Formula 1',racingText:'I cheer for Red Bull Racing. Spa-Francorchamps is my favorite circuit. I named my virtual team, Roxy Racing, after my dog.',
   gamesTitle:'Video games',gamesText:'I play World of Warcraft. It even gave me an idea for a side project — an add-on and a website to track my character’s stats.',
   first:'Maxim',last:'Abrosimov',full:'Maxim Abrosimov',title:'Maxim Abrosimov — Fullstack Developer',
+  petIntro:'Meet Roxy, my dog.',
   intro:'I build interfaces with Vue and Nuxt, write APIs with NestJS and design databases in PostgreSQL.',
   work:'My projects',talk:'Get in touch',tech:'Technologies',demoTag:'// Interactive demos',
   kanban:'Kanban board',kanbanDesc:'WebSocket updates keep the team’s board in sync. Move the card in this demo to see a sample API request and the corresponding database record.',

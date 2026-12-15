@@ -162,6 +162,7 @@
       case 'about':
         line(intro())
         line(read('[data-t="storyNow"]'))
+        line(read('[data-t="petIntro"]'))
         link(line(),read('#story-title'),'#story')
         break
       case 'skills':
