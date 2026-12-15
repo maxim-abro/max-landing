@@ -4,7 +4,6 @@
  <radialGradient id="halo"><stop stop-color="#cbffca" stop-opacity=".85"/><stop offset=".39" stop-color="#59ffd8" stop-opacity=".26"/><stop offset="1" stop-color="#73ffbb" stop-opacity="0"/></radialGradient>
  <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#173a49"/><stop offset="1" stop-color="#367776"/></linearGradient>
  <linearGradient id="road" x2="0" y2="1"><stop stop-color="#b2edd9"/><stop offset=".28" stop-color="#38555e"/><stop offset="1" stop-color="#0b1621"/></linearGradient>
- <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#b3fff4"/><stop offset=".12" stop-color="#446878"/><stop offset=".56" stop-color="#243b4c"/><stop offset="1" stop-color="#081222"/></linearGradient>
  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#47747e"/><stop offset=".61" stop-color="#09202d"/><stop offset="1" stop-color="#164351"/></linearGradient>
  <linearGradient id="trail" x2="0" y2="1"><stop stop-color="#ff492b"/><stop offset="1" stop-color="#fd202f" stop-opacity="0"/></linearGradient>
  <pattern id="stars" width="157" height="117" patternUnits="userSpaceOnUse"><path d="M27 29h1m17 73h1m45-89h1m5 65h.5m48-16h.8M66 51h.5m65-20h.7" stroke="#adfdef" stroke-width="1.6" stroke-linecap="round"/></pattern>
@@ -40,18 +39,55 @@
  <use href="#forest" transform="translate(23 108) scale(1.7)"/><use href="#forest" transform="translate(643 65) scale(-2 2)"/><use href="#pine" transform="translate(17 35) scale(3.2)"/><use href="#pine" transform="translate(657 12) scale(3.2)"/>
 </g>
 <g fill="#cfeae4"><path d="M90 321h4v31h-4zm472-33h4v28h-4zm-341 5h3v18h-3zm75-15h2v13h-2zm214 1h2v13h-2z"/><path stroke="#ed7452" stroke-width="5" d="M90 330h4m468-34h4m-345 3h3"/></g>
-<ellipse cx="397" cy="358" rx="87" ry="12" fill="#010810" filter="url(#blur)"/>
-<path d="M343 342 250 420h47l62-78ZM447 342l22 78h36l-43-78Z" fill="url(#trail)" filter="url(#blur)" opacity=".64"/>
-<g transform="translate(332 279)">
- <rect x="4" y="58" width="20" height="25" rx="4" fill="#030610"/><rect x="102" y="58" width="20" height="25" rx="4" fill="#030610"/>
- <path fill="url(#steel)" stroke="#508889" d="M2 62V40l8-10 9-20q2-6 10-7Q65-1 99 3q7 1 10 7l9 20 7 10v22l-5 13H7Z"/>
- <path fill="url(#glass)" stroke="#060d17" stroke-width="3" d="m17 30 9-20q34-5 75 0l9 20Z"/>
- <path d="m22 13-8 17-11-3-5 1v5l11 1m94-22 8 18 12-3 5 1v5l-11 1M-1 42l129-1v10L5 53Z" fill="#070e19"/>
- <path d="M3 63h121l-5 12H7Z" fill="#080d16"/>
- <path d="M26 64h75" stroke="#314155" stroke-width="2"/>
- <path d="M5 43h32l6 4m78-4H89l-6 4" stroke="#ff2704" stroke-width="13" filter="url(#blur)"/>
- <path d="M5 43h32l6 4h40l6-4h32" stroke="#ff4b37" stroke-width="4"/>
- <path d="M6 42h30l6 4m78-4H90l-6 4M51 6h24" stroke="#ffdbaf" stroke-width="1.8"/>
- <rect x="52" y="54" width="22" height="6" rx="1" fill="#778b95"/>
+<ellipse cx="395" cy="370" rx="83" ry="10" fill="#010810" filter="url(#blur)"/>
+<path d="M343 319 250 420h47l62-101ZM447 319l22 101h36l-43-101Z" fill="url(#trail)" filter="url(#blur)" opacity=".64"/>
+<!-- Animated rear view of the Tiguan II. The tyres stay on the road. -->
+<style>
+ @media (prefers-reduced-motion:no-preference) {
+   #bodywork{animation:ride 2.8s ease-in-out infinite}
+   #brakes{animation:brake 8s ease-in-out infinite}
+ }
+ @keyframes ride{0%,100%{transform:translateY(0)}40%{transform:translateY(1.7px)}70%{transform:translateY(-1px)}}
+ @keyframes brake{0%,43%,82%,100%{opacity:.45}49%,72%{opacity:1}}
+</style>
+<g transform="translate(395 256)">
+ <defs>
+   <linearGradient id="titanium" x2="0" y2="1">
+     <stop stop-color="#e0e6ea"/><stop offset=".09" stop-color="#818993"/>
+     <stop offset=".45" stop-color="#444e5b"/><stop offset=".51" stop-color="#b0b7bc"/>
+     <stop offset=".8" stop-color="#646b75"/><stop offset=".9" stop-color="#878e94"/><stop offset="1" stop-color="#54606c"/>
+   </linearGradient>
+   <g id="tailHalf">
+     <path d="M45 10 54 40 56 73 50 82H0" stroke="#242b37" stroke-width="1.4"/>
+     <path d="m51 39 13-7 11 1 1 7-14 3-8-1" fill="#777f89" stroke="#142332" stroke-width="2"/>
+     <path d="M65 38h10" stroke="#e5f5fa" stroke-width="2"/>
+     <path d="M65 46 20 48 16 54l7 10 42-2Z" fill="#340e1c" stroke="#161621"/>
+     <path d="M64 49 23 51l-3 3 6 7 37-1" stroke="#ff3033" stroke-width="3"/>
+     <path d="M64 49 24 51l-3 3 6 6 10-1m6-6 4 6h14m-25-6 4 6" stroke="#ff9772" stroke-width="1.8"/>
+     <path d="M60 88H43l3 3h14" fill="#ff5146"/>
+     <path d="M54 95 50 100H31l-2-5Z" fill="#020b13" stroke="#839097" stroke-width="2"/>
+   </g>
+ </defs>
+ <rect x="-63" y="77" width="21" height="37" rx="4" fill="#030610"/>
+ <rect x="42" y="77" width="21" height="37" rx="4" fill="#030610"/>
+ <g id="bodywork">
+   <path d="M-44 10v-8h8v6m72 0V2h8v8" stroke="#acbec3" stroke-width="3"/>
+   <path fill="url(#titanium)" stroke="#93a1a8" stroke-width="1.5" d="M-67 85V48l7-10 10-27q2-6 9-6Q0 1 41 5q7 0 9 6l10 27 7 10v37l-4 15H-63Z"/>
+   <path fill="#0b1621" d="M-57 43-46 10h92l11 33Z"/>
+   <path fill="url(#glass)" d="m-51 40 9-26q42-3 84 0l9 26Z"/>
+   <path d="m-44 25 6-10 20-1-16 11zm29-11 20-1-26 20h-19Z" fill="#aadeda" opacity=".13"/>
+   <path d="M-50 9Q0 4 50 9l-3 4h-94Z" fill="#979fa5"/>
+   <path d="M-13 11h26" stroke="#fe4d40" stroke-width="2.6"/>
+   <path d="m0 40-3-3-31 1" stroke="#090e18" stroke-linecap="round" stroke-width="3.2"/>
+   <path d="M-67 85h134l-4 17-11 4H-52l-11-4Z" fill="#101620"/>
+   <path d="M-60 92H60M-21 100h42" stroke="#8e98a0" stroke-width="2.6"/>
+   <use href="#tailHalf"/><use href="#tailHalf" transform="scale(-1 1)"/>
+   <path id="brakes" d="M-64 54h40m48 0h40" stroke="#ff1c13" stroke-width="13" filter="url(#blur)"/>
+   <circle cy="53" r="8" fill="#172333" stroke="#e1e9ed" stroke-width="1.6"/>
+   <path d="m-4 46 4 8 4-8m-11 5 4 9 3-6 3 6 4-9" stroke="#e1e9ed" stroke-width="1.8"/>
+   <path d="M-29 66h58l-5 14h-48Z" fill="#404950"/>
+   <rect x="-20" y="68" width="40" height="10" rx="1" fill="#e1ebeb"/>
+   <text x="0" y="75.8" font-family="monospace" font-size="8" font-weight="bold" text-anchor="middle" fill="#18202c">MAX.DEV</text>
+ </g>
 </g>
 </svg>

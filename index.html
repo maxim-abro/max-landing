@@ -12,14 +12,40 @@
   <script defer src="stack.js"></script>
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="roxy.css">
   <script defer src="main.js"></script>
   <script defer src="crm.js"></script>
   <script defer src="journey.js"></script>
   <script defer src="racing.js"></script>
+  <script defer src="roxy.js"></script>
   <script defer src="terminal.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+   <g id="roxy-head" shape-rendering="crispEdges">
+     <path fill="#6c3e32" d="M5 0h9v2h2v5h5v5h-2v2h-5v4H6v-5H3v-2H0V3h3V2h2Z"/>
+     <path fill="#dc8d46" d="M6 1h8v2h1v5h5v4h-3v1h-4v4H7v-4H5V9h2Z"/>
+     <path fill="#f3b769" d="M7 1h7v2H9v2H7zm6 6h2v2h-2z"/>
+     <path fill="#ffe2b4" d="M13 8h6v4h-2v2h-5v3H9v-5h2v-2h2Z"/>
+     <path fill="#161925" d="M17 7h4v3h-3V9h-1zm-2 5h4v1h-4z"/>
+     <path fill="#ff6379" d="M15 13h3v3h-1v1h-2z"/>
+     <g class="roxy-ear">
+       <path fill="#854630" d="M3 2h5v8H6v3H2v-2H0V4h3Z"/>
+       <path fill="#b86639" d="M3 3h4v3H5v4H2V5h1Z"/>
+     </g>
+     <g class="roxy-eye">
+       <path fill="#101321" d="M10 5h3v4h-3Z"/>
+       <path fill="#fff" d="M10 5h1v1h-1Z"/>
+     </g>
+     <path fill="#37e6b3" d="M4 14h10v3H4Z"/>
+     <path fill="#ffcf60" d="M10 17h3v2h-3Z"/>
+   </g>
+   <path id="roxy-love" fill="#ff6379" d="M0 1h1V0h3v1h1v1h1V1h1V0h3v1h1v4H9v2H7v2H6v1H5V9H4V7H2V5H0Z"/>
+   <g id="roxy-ball" shape-rendering="crispEdges">
+     <path fill="#408753" d="M2 0h6v1h1v1h1v6H9v1H8v1H2V9H1V8H0V2h1V1h1Z"/>
+     <path fill="#bcf352" d="M2 0h6v1h1v1h1v4H8v2H6v1H2V8H1V7H0V2h1V1h1Z"/>
+     <path fill="#ffffcd" d="M2 0h2v2H3v2H2v1H0V4h1V2h1zm4 6h2V5h2v1H8v1H7v2H6v1H5V8h1Z"/>
+   </g>
    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.76.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.47.12-3.09 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.79 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.62.24 2.8.12 3.09a4.49 4.49 0 0 1 1.2 3.13c0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v2M3 8v10a2 2 0 0 0 2 2h13.5a2 2 0 0 0 2-1.6l1.6-7.2A1 1 0 0 0 21 10H7l-4 9"/></symbol>
    <symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.6 8.6 0 0 1-9 8.5 10 10 0 0 1-4.1-.9L2.7 21l1.6-4.8A8.3 8.3 0 0 1 3 11.5a8.8 8.8 0 0 1 17.5 0Z"/><path d="M8 11.5h.1m3.55 0h.1m3.55 0h.1" stroke-width="2.1"/></symbol>
@@ -67,10 +93,43 @@
           <p class="role mono"><span>&gt;</span> Fullstack Developer<span class="caret"></span></p>
           <h1 id="name"><span data-t="first">Максим</span> <span data-t="last">Абросимов</span><em>.</em></h1>
           <p class="lead" data-t="intro">Разрабатываю интерфейсы на Vue и Nuxt, пишу API на NestJS и проектирую базы данных в PostgreSQL.</p>
-          <p class="pet-intro">
-            <img src="assets/roxy.svg" width="48" height="37" alt="">
-            <span data-t="petIntro">Знакомься, это моя собака Рокси.</span>
-          </p>
+          <button type="button" class="pet-intro" aria-label="Позвать Рокси" data-label="callRoxy" aria-describedby="pet-caption" aria-controls="roxy-yard">
+            <svg class="roxy-sprite" viewBox="0 0 48 34" aria-hidden="true" shape-rendering="crispEdges">
+              <path class="roxy-paw" fill="#53efbe" d="M10 12h5v3h2v5h-5v-2h-2zm7-7h5v8h-5zm9 0h5v8h-5zm7 7h5v6h-2v2h-5v-5h2zM20 16h8v3h3v3h3v6h-3v2h-4v-2h-6v2h-4v-2h-3v-6h3v-3h3Z"/>
+              <g class="roxy-awake">
+                <g class="roxy-tail">
+                  <path fill="#ca733d" d="M12 19H6v-2H4v-3H2V9h4v4h2v2h4Z"/>
+                  <path fill="#ffdcaa" d="M2 8h4v4H2Z"/>
+                </g>
+                <path class="roxy-leg back-far" fill="#a55332" d="M13 21h5v7h2v3h-6Z"/>
+                <path class="roxy-leg front-far" fill="#a55332" d="M26 21h4v7h2v3h-6Z"/>
+                <path fill="#df9048" d="M10 15h17v-3h6v3h4v8h-4v3H21v-2H10v-2H8v-5h2Z"/>
+                <path fill="#f0ac5c" d="M10 15h20v2H10Z"/>
+                <path fill="#ffe1ae" d="M14 22h12v-2h9v4h-3v2H20v-2h-6Z"/>
+                <g class="roxy-leg back-near">
+                  <path fill="#ce7839" d="M8 20h6v5h-1v5H9v-5H8Z"/>
+                  <path fill="#ffe3b7" d="M9 29h6v3H9Z"/>
+                </g>
+                <g class="roxy-leg front-near">
+                  <path fill="#e99c4e" d="M31 21h5v9h-5Z"/>
+                  <path fill="#ffe3b7" d="M31 29h7v3h-7Z"/>
+                </g>
+                <g class="roxy-nod"><use href="#roxy-head" x="26" y="3"/></g>
+                <use class="roxy-treat" href="#roxy-ball" x="38" y="15"/>
+              </g>
+              <g class="roxy-asleep">
+                <path fill="#a45234" d="M7 23h3v-4h5v-2h11v2h6v9h8v4H9v-2H7Z"/>
+                <path fill="#e29a50" d="M8 22h3v-3h5v-2h9v2h3v8H11v2H8zM7 27h13v3H8v-1H5v-4h2Z"/>
+                <path fill="#ffe4ba" d="M17 28h7v3h-7zm13 1h12v3H30Z"/>
+                <use href="#roxy-head" x="22" y="13"/>
+                <path fill="#dc8d46" d="M32 18h4v4h-4Z"/>
+                <path fill="#151824" d="M31 21h5v1h-5Z"/>
+                <path class="roxy-zzz" fill="#92fdd8" d="M24 7h6v2h-2v2h-2v1h4v2h-6v-3h2V9h-2zm9-6h8v2h-2v2h-2v2h4v2h-8V7h2V5h2V3h-4Z"/>
+              </g>
+              <use class="roxy-heart" href="#roxy-love" x="11" y="2"/>
+            </svg>
+            <span id="pet-caption" data-t="petIntro">Знакомься, это моя собака Рокси.</span>
+          </button>
           <div class="actions">
             <a class="button primary" href="#projects"><svg class="icon"><use href="#folder"/></svg><span data-t="work">Мои проекты</span></a>
             <a class="button" href="#contact"><svg class="icon"><use href="#chat"/></svg><span data-t="talk">Связаться</span></a>
@@ -193,7 +252,7 @@
         <article class="interest">
           <div class="print"><img src="assets/road.svg" width="680" height="420" alt=""></div>
           <h3 data-t="driveTitle">Автопутешествия</h3>
-          <p data-t="driveText">Люблю путешествовать за рулём. Мой любимый маршрут идёт из Москвы к Каспийскому морю, а оттуда через Грозный в Кавминводы.</p>
+          <p data-t="driveText">Езжу на сером Volkswagen Tiguan второго поколения. Любимый маршрут — из Москвы к Каспию, а оттуда через Грозный в Кавминводы.</p>
           <a class="try-crm" href="#journey" data-t="seeRoute">Посмотреть маршрут</a>
         </article>
         <article class="interest">
@@ -230,18 +289,60 @@
           <div class="route-track">
             <div class="asphalt" aria-hidden="true"><div class="driven"></div>
               <div class="car-marker">
-                <svg viewBox="0 0 96 40" fill="none">
+                <svg viewBox="0 0 300 116" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <linearGradient id="hood" x2="0" y2="1"><stop stop-color="#bfffea"/><stop offset=".22" stop-color="#44d9ad"/><stop offset=".7" stop-color="#13947e"/><stop offset="1" stop-color="#066c65"/></linearGradient>
-                    <linearGradient id="window" x2="1" y2=".6"><stop stop-color="#3c6873"/><stop offset="1" stop-color="#0b172a"/></linearGradient>
-                    <g id="rubber"><circle r="9" fill="#060815" stroke="#516477"/><circle r="5" stroke="#bceadf" stroke-width="1.6"/><path d="M-5 0H5M0-5V5" stroke="#647f85" stroke-width="2"/></g>
+                    <linearGradient id="t-paint" x2="0" y2="1">
+                      <stop stop-color="#f4f6fb"/><stop offset=".07" stop-color="#9da2ac"/>
+                      <stop offset=".4" stop-color="#737984"/><stop offset=".49" stop-color="#c5cbd1"/>
+                      <stop offset=".54" stop-color="#777e88"/><stop offset=".78" stop-color="#969ca2"/>
+                      <stop offset=".91" stop-color="#50555f"/><stop offset="1" stop-color="#acaeb3"/>
+                    </linearGradient>
+                    <linearGradient id="t-glass" x2=".28" y2="1">
+                      <stop stop-color="#587080"/><stop offset=".46" stop-color="#233343"/><stop offset="1" stop-color="#101c29"/>
+                    </linearGradient>
+                    <g id="t-spoke">
+                      <path d="M-1 0-5-14h3L0-6l3-8h3L2 0Z" fill="#dbe1e6"/>
+                    </g>
+                    <g id="t-wheel">
+                      <circle r="23" fill="#0b1017" stroke="#424951" stroke-width="1.5"/>
+                      <circle r="15.6" fill="#232b36" stroke="#a9b0ba" stroke-width="2"/>
+                      <use href="#t-spoke"/><use href="#t-spoke" transform="rotate(72)"/>
+                      <use href="#t-spoke" transform="rotate(144)"/><use href="#t-spoke" transform="rotate(216)"/>
+                      <use href="#t-spoke" transform="rotate(288)"/>
+                      <circle r="4" fill="#363d47" stroke="#d7dde0" stroke-width="1.6"/>
+                    </g>
                   </defs>
-                  <path d="M3 16 8 7l8-3 36-1 18 11 17 3 6 6-1 8-5 2H6l-4-4Z" fill="url(#hood)" stroke="#88ffda" stroke-width="1.5" stroke-linejoin="round"/>
-                  <path d="m11 14 4-7h14v8zm22 1V7h16l14 9z" fill="url(#window)"/>
-                  <path d="M31 6v10m22-9 13 10M5 26h80" stroke="#0a534d" stroke-width="1.5"/>
-                  <path d="M15 1h34M3 31h86" stroke="#789f9d" stroke-width="2.5"/>
-                  <path d="M3 17h6v5H3z" fill="#fa6a65"/><path d="M84 21h7v4h-7z" fill="#fff5ce"/>
-                  <use href="#rubber" x="21" y="30"/><use href="#rubber" x="73" y="30"/>
+                  <ellipse cx="149" cy="111" rx="136" ry="3" fill="#020608" opacity=".8"/>
+                  <g class="t-body">
+                    <path d="M36 10 46 5Q87 1 152 4l16 5" stroke="#ccd1d9" stroke-width="3"/>
+                    <path fill="#5b606b" d="m47 7 11-7 5 7z"/>
+                    <path fill="url(#t-paint)" stroke="#d3d9e3" stroke-width="1.8" stroke-linejoin="round" d="M6 48 19 18l-7-4 5-3q59-7 143-3 15 1 26 7l39 25q42 3 57 10l10 9 2 15 3 4-2 12-10 5H17L4 88 2 75l4-7z"/>
+                    <path fill="#0e1620" d="M6 47 17 18l6-1-8 29z"/>
+                    <path fill="url(#t-glass)" stroke="#172330" stroke-width="3" d="m32 18 7-2q52-5 119-3 13 0 24 6l36 23-193-2Z"/>
+                    <path d="m81 14-5 27h6l6-27zm58-2-2 31h9V12zm36 3 32 27h11z" fill="#0b1521"/>
+                    <path d="m28 39 5-21q49-8 127-6 13 1 22 6l36 24-191-2Z" stroke="#c3cdd5" stroke-width="2"/>
+                    <g class="t-passenger">
+                      <use href="#roxy-head" transform="translate(88 7) scale(1.7)"/>
+                    </g>
+                    <path d="m81 40 56 1" stroke="#e1e6ea" stroke-width="2.5"/>
+                    <path d="M10 45 280 49" stroke="#edf0f3" stroke-width="1.8"/>
+                    <path d="M37 50 259 52M83 82l121-3M77 40l-6 18 12 30m58-47-1 15 1 31m68-44 2 19-4 26" stroke="#404955" stroke-width="1.55"/>
+                    <path d="M84 55h13m55 0h13" stroke="#4b525b" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M84 54h13m55 0h13" stroke="#eef3f8" stroke-width="1.4"/>
+                    <path d="m204 43-12-4v-6l4-3h10l4 4-3 10" fill="#141d28"/>
+                    <path d="m191 37 2-6q6-3 14 0l2 5z" fill="#b9c0c8"/>
+                    <path d="M5 46h32l-7 12H5z" fill="#b82c40"/>
+                    <path d="M5 48h26l-4 5H6" stroke="#ff716c" stroke-width="3"/>
+                    <path d="m261 51 24 1 8 9-22-1z" fill="#293d53"/>
+                    <path d="m266 53 6 5 20 1" stroke="#ebfdff" stroke-width="4"/>
+                    <path d="M280 71h14l2 13h-15z" fill="#1d2730"/>
+                    <path d="M285 74h9M4 78h12" stroke="#cdd4db" stroke-width="2"/>
+                    <path d="M3 81 28 86H267L295 84l-2 8-16 5H20L6 92Z" fill="#191f27"/>
+                    <path d="M79 91h136m49 0h23" stroke="#aeb4bc" stroke-width="2.5"/>
+                    <path d="M30 96v-7a28 28 0 0 1 56 0v7m128 0v-7a28 28 0 0 1 56 0v7" fill="#090d13" stroke="#343a44" stroke-width="5"/>
+                  </g>
+                  <g transform="translate(58 90)"><use class="t-rim" href="#t-wheel"/></g>
+                  <g transform="translate(242 90)"><use class="t-rim" href="#t-wheel"/></g>
                 </svg>
               </div>
             </div>
@@ -268,6 +369,20 @@
       <footer class="wrap"><span>© <span id="year">2026</span> <span data-t="full">Максим Абросимов</span></span><a href="#about" data-t="top">Наверх</a></footer>
     </section>
   </main>
+  <div id="roxy-yard" hidden>
+    <button id="roxy-pet" type="button" data-label="petRoxy" aria-label="Погладить Рокси"></button>
+    <svg class="flying-ball" hidden aria-hidden="true" viewBox="0 0 10 10"><use href="#roxy-ball"/></svg>
+    <div class="roxy-tools">
+      <button id="roxy-throw" type="button">
+        <svg aria-hidden="true" viewBox="0 0 10 10"><use href="#roxy-ball"/></svg>
+        <span data-t="throwBall">Бросить мяч</span>
+      </button>
+      <button id="roxy-home" type="button" aria-label="Отправить Рокси домой" data-label="homeRoxy">
+        <svg class="icon" aria-hidden="true"><use href="#dismiss"/></svg>
+      </button>
+    </div>
+    <span class="roxy-status" role="status"></span>
+  </div>
   <dialog id="terminal" class="overlay" aria-labelledby="terminal-label">
     <header class="window-head">
       <svg class="icon" aria-hidden="true"><use href="#shell-icon"/></svg>

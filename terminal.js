@@ -111,6 +111,8 @@
       dog.width=84
       dog.height=64
       element('span',row,local('Гав! Я Рокси. В честь меня назвали гоночную команду.','Woof! I’m Roxy. They named the racing team after me.'))
+      panel.close()
+      document.dispatchEvent(new Event('portfolio:roxy'))
     }
     if (key==='4') {
       line(local('№ 4 · Любимое число Макса. Твой пропуск на старт готов!','No. 4 · Max’s favorite number. You’re cleared for the grid!'))

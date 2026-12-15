@@ -37,11 +37,14 @@
 .city-card .mono:after{content:'';width:3.3rem;height:1px;background:#89ffda}
 .city-card h3{font-size:min(6.6vw,11svh,6.1rem);letter-spacing:-.066em;line-height:1.15;margin:.13em 0 .19em}
 .city-card p{font-size:clamp(1rem,1.4vw,1.32rem);line-height:1.39;letter-spacing:-.023em;text-wrap:pretty}
-.route-track{position:relative;--duration:.77s;--drive:cubic-bezier(.4,.05,.22,1);padding-top:clamp(3.35rem,6.7svh,5rem)}
-.asphalt{position:absolute;top:clamp(3.35rem,6.7svh,5rem);height:2px;inset-inline:8.33333%;background:#324454}
+.route-track{position:relative;--duration:.83s;--car:min(25vw,clamp(6.7rem,10vw,9rem));--road-gap:calc(var(--car) * .387 + 1.15rem);--drive:cubic-bezier(.4,.05,.22,1);padding-top:var(--road-gap)}
+.asphalt{position:absolute;top:var(--road-gap);height:2px;inset-inline:8.33333%;background:#324454}
 .driven{position:absolute;inset:0 auto 0 0;background:#53efbe;box-shadow:0 0 11px #53efbe66;width:var(--progress);transition:width var(--duration) var(--drive)}
-.car-marker{position:absolute;width:clamp(3.4rem,5.25vw,5rem);left:var(--progress);bottom:6px;transform:translateX(-50%);transition:left var(--duration) var(--drive);filter:drop-shadow(0 1px 10px #41f1ba2e)}
-.car-marker svg{display:block;width:100%}
+.car-marker{position:absolute;width:var(--car);left:var(--progress);bottom:8px;transform:translateX(-50%);transition:left var(--duration) var(--drive);filter:drop-shadow(0 1px 10px #41f1ba2e)}
+.car-marker svg{display:block;width:100%;overflow:visible}
+.t-rim{transform:rotate(var(--turn,0deg));transition:transform var(--duration) var(--drive)}
+.t-passenger{animation:ride-along 6.4s ease-in-out infinite}
+@keyframes ride-along{0%,43%,71%,100%{transform:translateY(0)}49%,63%{transform:translateY(4px)}56%{transform:translateY(-2px)}}
 .route-stops{display:grid;grid-template-columns:repeat(6,1fr)}
 .route-stops button{position:relative;color:#a8b6c4;font-size:clamp(.86rem,1.32vw,1.2rem);letter-spacing:-.03em;padding:1.03rem 0 .35rem;min-height:44px}
 .route-stops button:before{content:'';position:absolute;top:1px;left:50%;transform:translate(-50%,-50%);width:.62rem;height:.62rem;background:#0b1521;border:2px solid #577084;border-radius:50%;transition:background .3s,border .3s,box-shadow .3s}
@@ -66,6 +69,7 @@
   .route-skip{font-size:.84rem}
   .route-hint{font-size:.81rem;gap:.36rem;text-align:center}
 }
+@media(max-width:540px){.route-track{margin-inline:3vw}}
 @media(max-width:540px) and (min-height:510px){
   .vista{aspect-ratio:auto;height:min(62svh,135vw);border-radius:1rem}
   .scenes img{object-position:82% top}
@@ -76,7 +80,6 @@
   .city-card p{font-size:clamp(.91rem,3.8vw,1.1rem)}
   .city-card .mono{font-size:.85rem}
   .route-header{gap:.65rem}
-  .car-marker{width:min(13vw,3.4rem)}
   .route-hint svg{display:none}
   #route-name:before{display:none}
 }
@@ -86,9 +89,7 @@
   .city-card h3{font-size:min(7vw,10svh)}
   .city-card p,.city-card .mono{font-size:.82rem}
   .route-hint{display:none}
-  .route-track{padding-top:2.5rem}
-  .asphalt{top:2.5rem}
-  .car-marker{width:3rem}
+  .route-track{--car:min(23vw,4.7rem);--road-gap:2.65rem}
   .route-header{margin-bottom:.42rem}
   .route-stops button{padding-top:.7rem}
 }

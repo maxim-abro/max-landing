@@ -3,6 +3,8 @@
   const pin = section.querySelector('.journey-pin')
   const strip = section.querySelector('.route-track')
   const stops = section.querySelector('.route-stops')
+  const road = strip.querySelector('.asphalt')
+  const car = road.querySelector('.car-marker')
   const scenes = section.querySelector('.scenes')
   const card = section.querySelector('.city-card')
   const places = [
@@ -37,6 +39,12 @@
     const direction = index < current ? -1 : 1
     current = index
     strip.style.setProperty('--progress', index * 100 / last + '%')
+    // The SVG tyres are 46 units across in a 300-unit viewBox.
+    if (!refresh && car.offsetWidth) {
+      const travel = road.offsetWidth * index / last
+      const circumference = Math.PI * car.offsetWidth * 46 / 300
+      strip.style.setProperty('--turn', travel / circumference + 'turn')
+    }
     buttons.forEach((button, i) => {
       button.classList.toggle('visited', i < index)
       if (i === index) button.setAttribute('aria-current', 'step')

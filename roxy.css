@@ -1,0 +1,67 @@
+/* The intro and the companion use the same articulated pixel sprite. */
+.pet-intro{display:flex;align-items:center;gap:.7rem;color:#c2cedb;letter-spacing:-.02em;margin-top:1rem;font-size:clamp(.95rem,1.14vw,1.08rem);min-height:44px;text-align:left;border-radius:.45rem}
+.pet-intro .roxy-sprite{width:3.6rem;flex:none}
+.pet-intro span{border-bottom:1px dashed #54d6b559}
+.pet-intro:hover,.pet-intro:focus-visible{color:var(--primary)}
+.pet-intro+.actions{margin-top:clamp(1.45rem,2.2vw,2.25rem)}
+@media(max-width:810px){.pet-intro{margin-inline:auto;justify-content:center}}
+@media(max-width:370px){.pet-intro{gap:.4rem;font-size:.86rem}.pet-intro .roxy-sprite{width:2.55rem}}
+
+.roxy-sprite{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.roxy-paw,.roxy-asleep,.roxy-treat,.sleeping .roxy-awake,.sleeping .roxy-heart,.away .roxy-awake,.away .roxy-asleep,.away .roxy-heart{display:none}
+.away .roxy-paw,.sleeping .roxy-asleep,.carrying .roxy-treat{display:block}
+.roxy-heart{transform-origin:16px 9px;animation:little-heart 3s ease-in-out infinite}
+.roxy-eye{transform-origin:11px 8px;animation:roxy-blink 4s steps(1) infinite}
+.roxy-nod{transform-origin:31px 18px;animation:nose-up 6s ease infinite}
+.roxy-tail{transform-origin:11px 17px;animation:roxy-wag 2.8s steps(3) infinite}
+.roxy-ear{transform-origin:5px 4px;animation:ear-twitch 5s steps(3) infinite}
+.roxy-asleep{transform-origin:20px 32px;animation:breathing 2.2s ease-in-out infinite}
+.roxy-zzz{animation:snooze 2.7s ease-out infinite}
+.roxy-leg{transform-origin:50% 10%;transform-box:fill-box}
+:is(.happy,.running,.pet-intro:hover,#roxy-pet:hover) .roxy-tail{animation:wag-fast .2s steps(4) infinite alternate}
+.happy .roxy-awake{animation:spring-up .5s ease-out}
+.happy .roxy-heart{animation:big-heart .85s ease-out}
+.running .roxy-leg{animation:stride .32s steps(5) infinite}
+.running .front-near,.running .back-far{animation-delay:-.16s}
+.running .roxy-awake{animation:trot .16s ease-out infinite alternate}
+.running .roxy-heart,.carrying .roxy-heart,#roxy-pet:not(.happy) .roxy-heart{display:none}
+@keyframes little-heart{50%{transform:translateY(-2px) scale(1.09)}}
+@keyframes big-heart{0%{transform:scale(.7)}45%{transform:translateY(-6px) scale(1.45)}90%{transform:translateY(-10px) scale(.9);opacity:0}}
+@keyframes roxy-blink{0%,94%,100%{transform:none}96%{transform:scaleY(.25)}}
+@keyframes nose-up{0%,45%,64%,100%{transform:none}53%{transform:rotate(-9deg)}}
+@keyframes ear-twitch{0%,68%,77%,100%{transform:none}72%{transform:rotate(22deg)}}
+@keyframes roxy-wag{0%,32%,64%,100%{transform:none}16%,48%{transform:rotate(32deg)}}
+@keyframes wag-fast{from{transform:rotate(-22deg)}to{transform:rotate(34deg)}}
+@keyframes breathing{50%{transform:scaleY(.94)}}
+@keyframes snooze{0%{opacity:0}32%,68%{opacity:1}100%{transform:translate(3px,-4px);opacity:0}}
+@keyframes spring-up{0%,100%{transform:none}42%{transform:translateY(-6px)}85%{transform:translateY(-1px)}}
+@keyframes stride{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(38deg) translateY(-1px)}}
+@keyframes trot{to{transform:translateY(-2.2px)}}
+
+/* Only the visible buttons accept pointer events. */
+#roxy-yard{--pup:clamp(4.4rem,7.3vw,6.1rem);--pad:clamp(.6rem,2vw,1.8rem);padding-left:var(--pad);position:fixed;bottom:calc(.75rem + env(safe-area-inset-bottom));inset-inline:0;pointer-events:none;z-index:4;height:calc(var(--pup) * .70833);user-select:none;transition:opacity .15s}
+#roxy-pet,.flying-ball{position:absolute;bottom:0;left:0;transition:none;will-change:transform}
+#roxy-pet{width:var(--pup);border-radius:8px;pointer-events:auto;filter:drop-shadow(0 3px 4px #010519b3);touch-action:manipulation}
+#roxy-pet.facing-left .roxy-sprite{transform:scaleX(-1)}
+#roxy-pet:before{content:'';position:absolute;bottom:-1%;left:10%;width:79%;height:10%;background:#0007;filter:blur(2px);border-radius:50%}
+.flying-ball{z-index:2;width:calc(var(--pup) * .20833);filter:drop-shadow(0 1px 3px #01060e)}
+.roxy-tools{position:absolute;transition:transform .19s ease-out;left:calc(var(--pad) + var(--pup) + .55rem);bottom:.12rem;display:flex;align-items:center;border:1px solid #3b555e;border-radius:1.55rem;background:#0d1924f7;box-shadow:0 6px 24px #02071159;pointer-events:auto}
+@media(prefers-reduced-motion:no-preference){
+  #roxy-yard.playing .roxy-tools{transform:translateY(calc(-.82 * var(--pup)))}
+}
+.roxy-tools button{border-radius:2rem;display:flex;align-items:center;justify-content:center;min-height:42px}
+#roxy-throw{padding-inline:.87rem;font-size:.87rem;color:#edfff8;gap:.55rem;letter-spacing:-.02em}
+#roxy-throw svg{width:1.05rem}
+#roxy-throw[aria-disabled=true]{cursor:default;color:var(--primary)}
+#roxy-throw[aria-disabled=true] svg{opacity:.3}
+#roxy-home{width:42px;color:#a8bec8;position:relative}
+#roxy-home:before{content:'';position:absolute;width:1px;background:var(--rule);height:52%;left:0}
+.roxy-tools button:hover{background:#53efbe15}
+#roxy-home:hover{color:white}
+.roxy-status{position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden;width:1px;height:1px}
+#roxy-yard:is(.scrolling,.resting) .roxy-tools:not(:focus-within){visibility:hidden}
+#roxy-yard.scrolling:not(:focus-within){opacity:0}
+#roxy-yard.scrolling #roxy-pet:not(:focus-visible),#roxy-yard.playing #roxy-pet{pointer-events:none}
+body:has(dialog[open],nav.open) #roxy-yard,
+body:has(#roxy-yard:not([hidden])) .t-passenger{visibility:hidden}
+@media(max-width:355px){#roxy-throw{padding-inline:.6rem;font-size:.81rem}.roxy-tools{left:calc(var(--pad) + var(--pup) + .2rem)}}
