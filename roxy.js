@@ -14,7 +14,17 @@
 
   let mode = 'home', frame, petTimer, napTimer, scrollTimer, strollTimer
   let muted = false, inCar = false, pointer = null, lastActivity = 0
-  let width, size, base, floor
+  let width, size, base, floor, sceneTimer
+  let joy = 50
+  function cheer(points) {
+    joy = Math.min(100,joy+points)
+  }
+  document.addEventListener('portfolio:mood',event=>{
+    const mood = joy===100 ? local('В полном восторге','Over the moon')
+      : joy>=75 ? local('Хочет ещё поиграть','Ready for another game')
+      : local('Рада знакомству','Happy to meet you')
+    event.detail.report(mood+' · '+local('Счастье ','Happiness ')+joy+'%')
+  })
   function measure() {
     width = yard.clientWidth
     size = pup.offsetWidth
@@ -40,6 +50,8 @@
   // before changing scenes, including changes to the viewport mid-throw.
   function stopMotion() {
     cancelAnimationFrame(frame)
+    clearTimeout(sceneTimer)
+    clearTricks()
     pup.classList.remove('running','carrying','facing-left')
     ball.setAttribute('hidden','')
     yard.classList.remove('playing','resting')
@@ -147,27 +159,154 @@
       const run = returning ? 1 - (t - .54) / .46 : Math.min(1, Math.max(0, (t - .07) / .4))
       const dip = Math.max(0, 1 - Math.abs(t - .49) / .04)
       move(base + run * distance, dip * size * .13)
+      trail(base + run * distance)
       pup.classList.toggle('facing-left', returning)
       pup.classList.toggle('running', run > 0 && run < 1)
     }, () => {
+      cheer(15)
       rest()
       status.textContent = local('Рокси принесла мяч!','Roxy brought the ball back!')
     })
   }
 
+  const projects = document.querySelector('.intro .primary')
+  const tech = [...document.querySelectorAll('.technology-strip .tech')]
+  const surprise = yard.querySelector('#roxy-trick')
+  let stolen, napSprite, lastPrint, printIndex=0, previousTrick
+  const pick = list => list[Math.floor(Math.random()*list.length)]
+  const visible = node => {
+    const rect = node.getBoundingClientRect()
+    return rect.top >= 42 && rect.bottom < window.innerHeight - 8
+  }
+  function trail(x) {
+    if (reduce.matches || x<0 || x>width-size || Math.abs(lastPrint-x)<size*.74) return
+    lastPrint = x
+    const footprint = document.createElement('i')
+    footprint.className = 'paw-print'
+    footprint.style.left = (x+size*.4)+'px'
+    footprint.style.bottom = (++printIndex%2 ? 3 : 12)+'px'
+    yard.prepend(footprint)
+    setTimeout(()=>footprint.remove(),1300)
+  }
+  function clearTricks() {
+    stolen?.classList.remove('stolen')
+    stolen = null
+    napSprite?.remove()
+    napSprite = null
+    yard.querySelectorAll('.trophy,.paw-print,.loot').forEach(node=>node.remove())
+    pup.classList.remove('racer')
+    lastPrint = undefined
+  }
+  function finishTrick(keepPlaying) {
+    if (!keepPlaying) return leave()
+    yard.hidden = false
+    measure()
+    rest()
+    if (!document.querySelector('dialog[open]')) surprise.focus({preventScroll:true})
+  }
+  function stroll(race, done) {
+    enter('walk')
+    pup.classList.toggle('racer',race)
+    pup.classList.add('running')
+    const duration = Math.min(6800,2600+width*2.5)
+    animate(race ? duration*.7 : duration, t=>{
+      const x = -size + (width+size)*t
+      move(x)
+      trail(x)
+    },done)
+  }
+  function napOnButton(done) {
+    enter('nap')
+    yard.hidden = true
+    napSprite = document.createElement('span')
+    napSprite.className = 'project-nap sleeping'
+    napSprite.setAttribute('aria-hidden','true')
+    napSprite.append(invite.querySelector('svg').cloneNode(true))
+    projects.append(napSprite)
+    sceneTimer = setTimeout(done,6500)
+  }
+  function deliverLogo(icon, steal, done) {
+    enter('delivery')
+    const logo = icon.querySelector('svg')
+    const gift = logo.cloneNode(true)
+    gift.classList.add('loot')
+    gift.setAttribute('aria-hidden','true')
+    pup.append(gift)
+    const bubble = document.createElement('span')
+    bubble.className = 'trophy'
+    bubble.textContent = icon.textContent.trim()
+    bubble.hidden = true
+    yard.append(bubble)
+    const rect = logo.getBoundingClientRect()
+    const from = rect.left + rect.width/2 - size*.12
+    const y = rect.top + rect.height/2 + size*.3 - floor
+    if (steal) stolen = logo
+    function step(t) {
+      const carrying = !steal || t>=.46
+      gift.style.display = carrying ? 'block' : 'none'
+      stolen?.classList.toggle('stolen',carrying)
+      pup.classList.toggle('facing-left',steal ? t<.53 : t<.52)
+      if (steal) {
+        const f = Math.max(0,Math.min(1,(t-.53)/.47))
+        const inX = width + (from-width)*Math.min(1,t/.42)
+        move(inX + (width+size-from)*f, y - 6*Math.sin(f*12))
+        pup.classList.toggle('running', t<.42 || t>.53)
+      } else {
+        const f = Math.min(1,t/.5)
+        const x = width + (base-width)*f
+        move(x)
+        trail(x)
+        bubble.hidden = t<.52
+        pup.classList.toggle('running',t<.5)
+      }
+    }
+    animate(steal ? 5200 : 5100,step,done)
+  }
+  function trick(name, manual = true, keepPlaying = false) {
+    const done = () => finishTrick(keepPlaying)
+    if (manual) {
+      cheer(5)
+      muted = false
+      activity()
+      if (name==='vue' && !visible(tech[0])) tech[0].scrollIntoView({block:'center',behavior:'instant'})
+      if (name==='nap' && !visible(projects)) projects.scrollIntoView({block:'center',behavior:'instant'})
+    }
+    previousTrick = name
+    if (name==='nap') return napOnButton(done)
+    if (reduce.matches) {
+      enter('walk')
+      pup.classList.toggle('racer',name==='race')
+      move(base)
+      if (name!=='race') {
+        const icon = (name==='vue' ? tech[0] : pick(tech)).querySelector('svg').cloneNode(true)
+        icon.classList.add('loot')
+        pup.append(icon)
+      }
+      sceneTimer = setTimeout(done,2400)
+      return
+    }
+    if (name==='vue' || name==='tech') return deliverLogo(name==='vue' ? tech[0] : pick(tech),name==='vue',done)
+    stroll(name==='race',done)
+  }
+  function chooseTrick() {
+    const variants = ['race','tech']
+    if (visible(tech[0])) variants.push('vue')
+    if (visible(projects)) variants.push('nap')
+    return pick(variants.filter(v=>v!==previousTrick))
+  }
+  surprise.addEventListener('click',()=>trick(chooseTrick(),true,true))
+  document.addEventListener('portfolio:trick',e=>trick(e.detail))
+
   function scheduleWalk() {
     clearTimeout(strollTimer)
-    if (mode !== 'home' || muted || inCar || reduce.matches || document.hidden) return
-    strollTimer = setTimeout(() => {
-      if (document.querySelector('dialog[open],nav.open') || invite.getBoundingClientRect().bottom > 0 ||
-          performance.now() - lastActivity > 24000 || yard.classList.contains('scrolling')) {
+    if (mode!=='home' || muted || inCar || reduce.matches || document.hidden) return
+    strollTimer = setTimeout(()=>{
+      if (document.querySelector('dialog[open],nav.open') || performance.now()-lastActivity>24000) {
         scheduleWalk()
         return
       }
-      enter('walk')
-      pup.classList.add('running')
-      animate(Math.min(6800, 2600 + width * 2.5), t => move(-size + (width + size) * t), leave)
-    }, 18000 + Math.random() * 17000)
+      trick(Math.random()<.25 ? 'walk' : chooseTrick(),false)
+    }, 24000 + Math.random()*25000)
   }
   function activity() {
     lastActivity = performance.now()
@@ -194,8 +333,11 @@
   invite.addEventListener('click', e => summon(false, !e.detail))
   document.addEventListener('portfolio:roxy', () => summon(true,true))
   pup.addEventListener('click', () => {
-    if (mode === 'walk') summon()
-    else if (mode === 'ready') stroke()
+    if (mode === 'walk' || mode === 'delivery') summon()
+    else if (mode === 'ready') {
+      cheer(10)
+      stroke()
+    }
   })
   toss.addEventListener('click',fetchBall)
   home.addEventListener('click',dismiss)
@@ -209,17 +351,18 @@
   }, {passive:true})
   document.addEventListener('keydown', e => {
     activity()
-    if (e.key === 'Escape' && !yard.hidden && !document.querySelector('dialog[open],nav.open')) dismiss()
+    if (e.key === 'Escape' && mode!=='home' && !document.querySelector('dialog[open],nav.open')) dismiss()
   })
   window.addEventListener('scroll', () => {
     activity()
+    if (mode==='delivery' && stolen && !visible(tech[0])) leave()
     if (yard.hidden) return
     yard.classList.add('scrolling')
     clearTimeout(scrollTimer)
     scrollTimer = setTimeout(() => yard.classList.remove('scrolling'), 250)
   }, {passive:true})
   function refresh() {
-    if (mode === 'walk') leave()
+    if (['walk','nap','delivery'].includes(mode)) leave()
     else if (!yard.hidden) {
       measure()
       status.textContent = ''
@@ -231,6 +374,8 @@
   reduce.addEventListener('change',refresh)
   document.addEventListener('visibilitychange',refresh)
   function labels() {
+    surprise.title = local('Сюрприз от Рокси','Roxy’s surprise')
+    surprise.setAttribute('aria-label',surprise.title)
     invite.title = invite.getAttribute('aria-label')
     home.title = home.getAttribute('aria-label')
     pup.title = pup.getAttribute('aria-label')
@@ -242,7 +387,7 @@
   })
   new IntersectionObserver(([entry]) => {
     inCar = entry.isIntersecting
-    if (inCar && !yard.hidden) leave()
+    if (inCar && mode!=='home') leave()
     scheduleWalk()
   }, {threshold:0}).observe(trip)
   activity()

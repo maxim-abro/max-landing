@@ -12,6 +12,8 @@
   const description = () => ({
     about:local('Обо мне','About me'),skills:local('Мой стек','Technology stack'),
     experience:local('Карьера','Career'),projects:local('Интерактивные проекты','Interactive demos'),
+    'roxy help':local('Проделки Рокси','Roxy’s tricks'),
+    stats:local('Статистика разработчика','Developer stats'),
     github:'GitHub',contact:local('Контакты','Contact details'),resume:local('Скачать резюме в TXT','Download résumé as TXT'),
     f1:local('Телеметрия болида','Race telemetry'),start:local('Игра на реакцию','Reaction game'),
     hint:local('Подсказка к пасхалке','Easter egg clue'),
@@ -148,12 +150,41 @@
   }
   function printResult(cmd) {
     if(Object.hasOwn(clues,cmd)) return unlock(cmd)
+    if (/^sudo(?: |$)/.test(cmd)) {
+      const row = line(undefined,'roxy-egg startled')
+      const dog = document.querySelector('.pet-intro .roxy-sprite').cloneNode(true)
+      row.append(dog)
+      element('span',row,local('Ой! Без sudo, пожалуйста. Командую здесь я!','Eek! No sudo, please. I’m in charge here!'))
+      return
+    }
+    const trick = /^roxy (vue|tech|race|nap)$/.exec(cmd)
+    if (trick) {
+      panel.close()
+      document.dispatchEvent(new CustomEvent('portfolio:trick',{detail:trick[1]}))
+      return
+    }
     switch(cmd) {
       case 'help': {
         const list=line(undefined,'shell-help')
         for (const [command,meaning] of Object.entries(description())) {
           keyButton(list,command)
           element('span',list,meaning)
+        }
+        break
+      }
+      case 'roxy mood':
+        document.dispatchEvent(new CustomEvent('portfolio:mood',{detail:{report:text=>line(text,'shell-success')}}))
+        break
+      case 'roxy help': {
+        const list = line(undefined,'shell-help')
+        for (const [command,ru,en] of [
+          ['roxy','Позвать Рокси','Call Roxy'], ['roxy vue','Стащить логотип','Steal the logo'],
+          ['roxy mood','Проверить настроение','Check her mood'],
+          ['roxy tech','Принести технологию','Fetch a technology'],['roxy nap','Вздремнуть','Take a nap'],
+          ['roxy race','На старт в шлеме','Race with the helmet on'],['sudo','Кто здесь главный?','Who is in charge?']
+        ]) {
+          keyButton(list,command)
+          element('span',list,local(ru,en))
         }
         break
       }
@@ -188,6 +219,10 @@
           a.addEventListener('click',()=>b.click())
         }
         link(line(),read('.repo h3'),document.querySelector('.repo a').href)
+        break
+      case 'stats':
+        panel.close()
+        location.assign('stats.html')
         break
       case 'github':
         link(line(),'github.com/maxim-abro',document.querySelector('.header .github').href)
@@ -242,7 +277,7 @@
       resumeURL = null
     }
     shortcuts.replaceChildren()
-    for(const cmd of ['help','whoami','skills','projects','f1','hint','clear']) keyButton(shortcuts,cmd)
+    for(const cmd of ['help','whoami','skills','projects','stats','f1','hint','clear']) keyButton(shortcuts,cmd)
     log.replaceChildren()
     greeted=false
   }

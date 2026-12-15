@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="roxy.css">
   <script defer src="main.js"></script>
+  <link rel="stylesheet" href="board.css">
+  <script defer src="board.js"></script>
   <script defer src="crm.js"></script>
   <script defer src="journey.js"></script>
   <script defer src="racing.js"></script>
@@ -71,6 +73,7 @@
          <a href="#stack" data-t="stack">Стек</a>
          <a href="#story" data-t="story">История</a>
          <a href="#hobbies" data-t="hobbies">Увлечения</a>
+         <a href="stats.html" class="stats-link" data-t="stats">Статистика</a>
          <a href="#contact" data-t="contacts">Контакты</a>
         </nav>
         <div class="tools">
@@ -114,7 +117,17 @@
                   <path fill="#e99c4e" d="M31 21h5v9h-5Z"/>
                   <path fill="#ffe3b7" d="M31 29h7v3h-7Z"/>
                 </g>
-                <g class="roxy-nod"><use href="#roxy-head" x="26" y="3"/></g>
+                <g class="roxy-nod">
+                  <use href="#roxy-head" x="26" y="3"/>
+                  <g class="roxy-helmet">
+                    <path fill="#08141e" d="M25 14V6h2V3h3V1h9v2h3v3h2v5H33v4H29v-1Z"/>
+                    <path fill="#22dca7" d="M26 11V6h2V4h3V2h7v1h2v2h2v2H31v6h-3v-2Z"/>
+                    <path fill="#eafff8" d="M29 5h4V3h5v1h-4v2h-5Z"/>
+                    <path fill="#447699" d="M33 8h10v2H33Z"/>
+                    <path fill="#d0edff" d="M35 8h4v1h-4Z"/>
+                    <path fill="#ff4455" d="M27 8h4v2h-4Z"/>
+                  </g>
+                </g>
                 <use class="roxy-treat" href="#roxy-ball" x="38" y="15"/>
               </g>
               <g class="roxy-asleep">
@@ -160,7 +173,7 @@
         <div class="switcher" role="group" aria-label="Проекты" data-label="projects">
           <button class="project" data-project="board" aria-pressed="true" aria-controls="board">
             <span class="project-title" data-t="kanban">Канбан-доска</span>
-            <span data-t="kanbanDesc">Изменения на доске приходят участникам команды по WebSocket. Перемести карточку в демо, чтобы увидеть пример запроса к API и записи в базе.</span>
+            <span data-t="kanbanDesc">Создай задачу или передвинь карточку. На схеме под доской можно проследить запрос от Vue до базы данных и обратно, а затем сравнить MongoDB и PostgreSQL.</span>
             <span class="mono">Vue 3 · Pinia · NestJS · MongoDB</span>
           </button>
           <button class="project" data-project="player" aria-pressed="false" aria-controls="player">
@@ -171,18 +184,35 @@
         </div>
         <div class="demo" id="board">
           <div class="demo-title"><span><svg class="icon"><use href="#layers"/></svg><span data-t="boardTitle">Доска команды</span></span><button class="icon-button" id="reset" data-label="reset" aria-label="Сбросить"><svg class="icon"><use href="#restart"/></svg></button></div>
+          <form class="new-task">
+            <input id="task-name" maxlength="64" required autocomplete="off" aria-label="Название задачи" placeholder="Новая задача">
+            <button type="submit" data-t="createTask">Создать</button>
+          </form>
           <div class="columns">
             <div class="column" data-stage="0"><span data-t="todo">К работе</span></div>
             <div class="column" data-stage="1"><span data-t="progress">В работе</span></div>
             <div class="column" data-stage="2"><span data-t="done">Готово</span></div>
           </div>
-          <div class="task" draggable="true"><div class="small mono">WEB-42 <span aria-hidden="true">⠿</span></div><b data-t="task">Поиск по тегам</b>
-            <button id="advance" data-t="startTask">Начать</button>
-          </div>
-          <div class="inspector mono" aria-live="polite">
-            <div><span>API</span><code id="request">GET /tasks/42</code></div>
-            <div><span>DB</span><code id="record">{ id: 42, status: "todo" }</code></div>
-          </div>
+          <section class="trace" aria-labelledby="flow-title">
+            <div class="flow-header">
+              <strong id="flow-title" data-t="pathTitle">Путь запроса</strong>
+              <span class="flow-sim" data-t="model">Симуляция</span>
+              <select id="flow-db" aria-label="База данных">
+                <option>MongoDB</option>
+                <option>PostgreSQL</option>
+              </select>
+            </div>
+            <div class="flow-steps" role="group" aria-labelledby="flow-title"></div>
+            <div class="flow-event">
+              <div class="flow-header">
+                <b class="flow-counter mono"></b><strong class="flow-name"></strong>
+                <button type="button" class="flow-control"><svg class="icon" aria-hidden="true"><use href="#restart"/></svg></button>
+              </div>
+              <p class="flow-text"></p>
+              <pre><code></code></pre>
+            </div>
+            <div class="flow-result mono" role="status"></div>
+          </section>
         </div>
         <div class="demo" id="player" hidden>
           <div class="demo-title"><div class="streams"><button data-stream="0" aria-pressed="true" data-t="mountains">Горы</button><button data-stream="1" aria-pressed="false" data-t="night">Северное сияние</button></div><span class="mono small">25 FPS</span></div>
@@ -376,6 +406,9 @@
       <button id="roxy-throw" type="button">
         <svg aria-hidden="true" viewBox="0 0 10 10"><use href="#roxy-ball"/></svg>
         <span data-t="throwBall">Бросить мяч</span>
+      </button>
+      <button id="roxy-trick" type="button" aria-label="Сюрприз от Рокси">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4l2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4zM19 1v6m-3-3h6"/></svg>
       </button>
       <button id="roxy-home" type="button" aria-label="Отправить Рокси домой" data-label="homeRoxy">
         <svg class="icon" aria-hidden="true"><use href="#dismiss"/></svg>

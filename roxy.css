@@ -65,3 +65,22 @@
 body:has(dialog[open],nav.open) #roxy-yard,
 body:has(#roxy-yard:not([hidden])) .t-passenger{visibility:hidden}
 @media(max-width:355px){#roxy-throw{padding-inline:.6rem;font-size:.81rem}.roxy-tools{left:calc(var(--pad) + var(--pup) + .2rem)}}
+
+/* Hidden scenes */
+.roxy-helmet,.stolen{visibility:hidden}
+.racer .roxy-helmet{visibility:visible}
+#roxy-trick{width:37px;color:#67f4cb}
+#roxy-trick .icon{width:1.12rem}
+#roxy-yard.playing #roxy-trick{visibility:hidden}
+.paw-print{position:absolute;background:var(--primary);width:15px;height:15px;clip-path:polygon(0 26%,16% 26%,16% 42%,0 42%,0 26%,26% 26%,26% 0,42% 0,42% 26%,26% 26%,57% 26%,57% 0,73% 0,73% 26%,57% 26%,83% 26%,100% 26%,100% 48%,83% 48%,83% 26%,60% 26%,60% 43%,85% 70%,85% 95%,55% 87%,42% 87%,15% 95%,15% 70%,40% 43%,40% 26%);animation:paw-fade 1.25s ease-out both}
+@keyframes paw-fade{0%{opacity:.7;transform:rotate(70deg)}100%{opacity:0;transform:rotate(70deg) scale(.8)}}
+.loot{position:absolute;width:26%;left:77%;top:41%;color:#57f8b8;filter:drop-shadow(0 2px 3px #020916)}
+.facing-left .loot{left:-3%}
+.trophy{position:absolute;left:calc(var(--pad) + var(--pup) * 1.09);bottom:19%;background:#102637;border:1px solid #2e806e;padding:.35rem .8rem;border-radius:.72rem;color:var(--primary);font-family:var(--mono)}
+.intro .primary{position:relative}
+.project-nap{position:absolute;right:.45rem;bottom:calc(100% - 3px);width:3.1rem;pointer-events:none}
+.startled .roxy-sprite{width:4.7rem;flex:none;animation:startle .7s ease-out 2}
+.startled .roxy-heart{display:none}
+.startled span{color:#ffcb90}
+@keyframes startle{18%{transform:translate(-5px,-10px) rotate(-8deg)}34%{transform:translate(6px,2px) rotate(6deg)}52%,76%{transform:translateX(-4px)}62%,85%{transform:translateX(4px)}}
+@media(max-width:355px){#roxy-trick,#roxy-home{width:34px}#roxy-throw{padding-inline:.5rem}}

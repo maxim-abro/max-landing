@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a0f">
+  <title>Статистика разработчика · Максим Абросимов</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="stats.css">
+  <script defer src="stats-data.js"></script>
+  <script defer src="stats.js"></script>
+</head>
+<body>
+  <header class="wrap stats-header">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="34" alt="">max<span>.</span>dev</a>
+    <a class="return" href="index.html" data-en="← Portfolio">← В портфолио</a>
+    <div class="languages" role="group" aria-label="Language">
+      <button type="button" lang="ru" aria-pressed="true" aria-label="Русский">RU</button><span>/</span>
+      <button type="button" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="profile">
+      <div>
+        <p class="section-tag mono" data-en="// Developer stats">// Статистика разработчика</p>
+        <h1><span data-en="Maxim Abrosimov">Максим Абросимов</span><em>.</em></h1>
+        <p class="bio">Fullstack Developer <i> / </i> Vue · Nuxt · NestJS</p>
+        <a class="handle mono" href="https://github.com/maxim-abro" target="_blank" rel="noopener noreferrer">@maxim-abro ↗</a>
+      </div>
+      <div class="team" aria-hidden="true">
+        <b>04</b><img src="assets/roxy.svg" alt="" width="42" height="32"><strong>ROXY RACING</strong>
+      </div>
+    </section>
+    <section class="activity" aria-labelledby="github-title">
+      <div class="section-head">
+        <h2 id="github-title" data-en="Public GitHub activity">Активность на GitHub</h2>
+        <div class="snapshot"><span id="stamp"></span>
+          <button type="button" id="sync">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+            <span data-en="Refresh">Обновить</span>
+          </button>
+        </div>
+      </div>
+      <p class="sync-feedback" role="status"></p>
+      <dl class="totals">
+        <div><dt data-en="Public repositories">Открытые репозитории</dt><dd id="repo-count"></dd></div>
+        <div><dt data-en="Commits">Коммиты</dt><dd id="commits"></dd></div>
+        <div><dt data-en="Active days">Дни с коммитами</dt><dd id="days"></dd></div>
+        <div><dt data-en="GitHub stars">Звёзды GitHub</dt><dd id="stars"></dd></div>
+      </dl>
+      <div class="charts">
+        <section class="card">
+          <div class="section-head">
+            <h3 data-en="Activity by month">Активность по месяцам</h3>
+            <select id="filter" aria-label="Репозиторий"></select>
+          </div>
+          <div class="heatmap"></div>
+          <div class="scale mono"><span data-en="Less">Меньше</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span data-en="More">Больше</span></div>
+          <div id="month" aria-live="polite"></div>
+        </section>
+        <section class="card">
+          <h3 data-en="Commits by repository">Коммиты по проектам</h3>
+          <div class="ranking"></div>
+        </section>
+      </div>
+      <p class="source" data-en="All authors on the default branches of public repositories owned by maxim-abro. Days are counted in UTC. Select a month to explore.">Учтены коммиты всех авторов в основных ветках публичных репозиториев maxim-abro. Дни считаются по UTC. Выбери месяц, чтобы увидеть подробности.</p>
+    </section>
+    <section class="achievements">
+      <h2 data-en="Career highlights">Достижения</h2>
+      <div class="highlights">
+        <div><b>15+</b><p data-en="modules in the CRM where I designed the frontend for new features">модулей в CRM, где я проектировал фронтенд новых функций</p></div>
+        <div><b>100+</b><p data-en="unit and component tests I wrote with Vitest">юнит- и компонентных тестов я написал на Vitest</p></div>
+        <div><b>40–50%</b><p data-en="less development time per screen with a reusable table">времени на разработку новых экранов сэкономила универсальная таблица</p></div>
+      </div>
+      <a class="more" href="index.html#story" data-en="My career →">Моя история →</a>
+    </section>
+    <section class="character">
+      <h2 data-en="Beyond code">Вне кода</h2>
+      <dl>
+        <div><dt data-en="Companion">Напарница</dt><dd data-en="Roxy">Рокси</dd></div>
+        <div><dt data-en="Car">Автомобиль</dt><dd>Volkswagen Tiguan II</dd></div>
+        <div><dt data-en="Team">Команда</dt><dd>Roxy Racing № 4</dd></div>
+        <div><dt data-en="Favorite circuit">Любимая трасса</dt><dd>Spa-Francorchamps</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html" data-en="← Portfolio">← В портфолио</a><a href="index.html#contact" data-en="Contact →">Связаться →</a></footer>
+</body>
+</html>

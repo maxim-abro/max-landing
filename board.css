@@ -1,0 +1,66 @@
+/* Keep the seventh link available between desktop and mobile breakpoints. */
+@media(min-width:811px){
+  .header{grid-template-columns:auto 1fr auto;gap:2vw}
+  .header nav{justify-self:center;gap:clamp(.65rem,1.8vw,2.1rem)}
+}
+@media(min-width:811px) and (max-width:1020px){
+  .header nav{gap:1vw;font-size:clamp(.76rem,1.42vw,.9rem)}
+  .header .github{display:none}
+}
+@media(min-width:811px) and (max-width:875px){
+  .header{gap:1vw}
+  .header .brand{font-size:1.26rem}
+  .header .brand img{width:1.6rem;margin-right:.36rem}
+}
+#board{min-width:0;scroll-margin-top:2rem}
+#board .column{max-height:18rem;overflow:auto;scrollbar-width:thin;scrollbar-color:#325263 transparent}
+#board .task{overflow-wrap:anywhere}
+#board .task .small{white-space:nowrap;letter-spacing:-.03em}
+.new-task,.flow-header,.flow-steps{display:flex;align-items:center}
+.new-task{gap:.65rem;margin-bottom:.8rem}
+.new-task input,#flow-db{background:#08121c;border:1px solid #2e4255;color:var(--ink);border-radius:.5rem;font:inherit;padding:.5rem .7rem;min-width:0}
+.new-task input{flex:1;font-size:.95rem}
+.new-task input::placeholder{color:#90a4b7}
+.new-task button{border-radius:.5rem;color:#05241e;font-weight:700;font-size:.9rem;background:var(--primary);padding:.55rem .95rem}
+.trace{border-top:1px solid var(--rule);margin-top:1.3rem;padding-top:1rem}
+.flow-header{gap:.6rem;letter-spacing:-.025em;line-height:1.3}
+.flow-sim{font:.77rem var(--mono);color:#92a6be}
+#flow-db{margin-left:auto;font-size:.84rem;padding:.45rem}
+.flow-steps{justify-content:space-between;margin:1.1rem 0 1rem;isolation:isolate}
+.flow-steps button{display:grid;place-items:center;gap:.45rem;color:#a6bace;font:clamp(.68rem,.97vw,.82rem) var(--mono);flex:1;position:relative;min-width:0}
+.flow-steps svg{width:2.72rem;height:2.72rem;background:#111e2c;border:1px solid #354656;border-radius:.72rem;padding:.64rem;transition:background .22s}
+.flow-steps button:not(:first-child):before{content:'';position:absolute;top:1.34rem;right:50%;width:100%;height:2px;z-index:-1;background:#273a4d}
+.flow-steps button:is(.passed,[aria-pressed=true]):before{background:#3a967f}
+.flow-steps button[aria-pressed=true]:before{animation:hop .5s ease-out;transform-origin:left}
+@keyframes hop{from{transform:scaleX(0)}}
+.flow-steps button:is(:hover,.passed) svg{color:var(--primary);border-color:#347e70;background:#102d2b}
+.flow-steps button[aria-pressed=true]{color:var(--primary)}
+.flow-steps button[aria-pressed=true] svg{color:#071e1c;background:var(--primary);border-color:var(--primary);box-shadow:0 0 22px #36ffc734}
+.flow-event{background:#08121c;border:1px solid #243b49;border-radius:.8rem;padding:.55rem 1rem .85rem}
+.flow-event strong{font-size:.95rem}
+.flow-counter{font-weight:400;font-size:.76rem;color:var(--primary);white-space:nowrap}
+.flow-control{display:grid;place-items:center;margin-left:auto;background:#182b3b;border-radius:50%;width:2.3rem;height:2.3rem;flex:none;color:var(--primary)}
+.flow-control:hover{background:#244658}
+.flow-text{color:#b4c3d1;font-size:.87rem;line-height:1.5;margin:.42rem 0;min-height:3em}
+.flow-event pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:400 .81rem/1.6 var(--mono);min-height:3.2em;color:#8ce5ff}
+.flow-result{color:#a7bacd;font-size:.78rem;margin:.75rem 0 0;overflow-wrap:anywhere}
+@media(max-width:540px){
+  .new-task input{font-size:1rem}
+  .new-task button{padding-inline:.65rem}
+  .flow-header{font-size:.9rem}
+  .flow-sim{font-size:.68rem}
+  .flow-steps{margin-inline:-.34rem}
+  .flow-steps button{font-size:.65rem}
+  .flow-steps svg{width:2.12rem;height:2.12rem;padding:.47rem;border-radius:.56rem}
+  .flow-steps button:not(:first-child):before{top:1.05rem}
+  .flow-event{padding:.45rem .68rem .7rem}
+  .flow-event strong{font-size:.85rem}
+  .flow-event pre,.flow-result{font-size:.74rem}
+}
+@media(max-width:385px),(min-width:811px) and (max-width:925px){
+  .flow-header{flex-wrap:wrap;gap:.35rem}
+  .flow-sim{width:100%;order:3}
+  .flow-counter{font-size:.68rem}
+  .flow-name{max-width:55%}
+  #board .task .small{font-size:.66rem}
+}

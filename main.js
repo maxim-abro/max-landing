@@ -38,8 +38,9 @@ const textEN = {
   petIntro:'Meet Roxy, my dog.',callRoxy:'Call Roxy',petRoxy:'Pet Roxy',homeRoxy:'Send Roxy home',throwBall:'Throw the ball',
   intro:'I build interfaces with Vue and Nuxt, write APIs with NestJS and design databases in PostgreSQL.',
   work:'My projects',talk:'Get in touch',tech:'Technologies',demoTag:'// Interactive demos',
-  kanban:'Kanban board',kanbanDesc:'WebSocket updates keep the team’s board in sync. Move the card in this demo to see a sample API request and the corresponding database record.',
+  kanban:'Kanban board',kanbanDesc:'Create a task or move a card. Trace the request from Vue to the database and back, then compare MongoDB and PostgreSQL.',
   player:'Stream player',playerDesc:'One player handles multiple streams and recordings. Each tab stores its own timecode. Pick a frame, switch to another recording and come back to the same moment.',
+  stats:'Stats',createTask:'Create',pathTitle:'Request path',model:'Simulation',
   boardTitle:'Team board',reset:'Reset',todo:'To do',progress:'In progress',done:'Done',task:'Search by tag',
   startTask:'Start',finishTask:'Finish',again:'Reopen',mountains:'Mountains',night:'Northern lights',
   canvas:'Animated mountain landscape',timeline:'Video position',previous:'Previous frame',play:'Play',pause:'Pause',next:'Next frame',
@@ -62,36 +63,6 @@ document.addEventListener('keydown',event=>{
 $('.header').addEventListener('focusout',event=>{
   if(event.relatedTarget && !$('.header').contains(event.relatedTarget)) toggleMenu()
 })
-const card=$('.task'), columns=$$('.column'), advance=$('#advance')
-let stage=0
-function showTask(next,reset=false){
-  stage=next
-  const status=['todo','in_progress','done'][stage]
-  const hasFocus=document.activeElement===advance
-  if (card.parentElement!==columns[stage]) columns[stage].appendChild(card)
-  advance.textContent=t(['startTask','finishTask','again'][stage])
-  if(hasFocus)advance.focus({preventScroll:true})
-  $('#request').textContent=reset?'GET /tasks/42':'PATCH /tasks/42   { status: "'+status+'" }'
-  $('#record').textContent='{ id: 42, status: "'+status+'" }'
-}
-advance.addEventListener('click',()=>showTask((stage+1)%3))
-$('#reset').addEventListener('click',()=>showTask(0,true))
-card.addEventListener('dragstart',e=>{
-  e.dataTransfer.effectAllowed='move'
-  e.dataTransfer.setData('text/plain','WEB-42')
-})
-card.addEventListener('dragend',()=>columns.forEach(c=>c.classList.remove('hover')))
-columns.forEach((column,index)=>{
-  column.addEventListener('dragover',e=>{ e.preventDefault(); if(stage!==index) column.classList.add('hover') })
-  column.addEventListener('dragleave',e=>{if(!column.contains(e.relatedTarget))column.classList.remove('hover')})
-  column.addEventListener('drop',e=>{
-    e.preventDefault()
-    column.classList.remove('hover')
-    if(e.dataTransfer.getData('text/plain')==='WEB-42')showTask(index)
-  })
-})
-showTask(0,true)
-
 // Two self-contained animated scenes. Each tab keeps its own playhead.
 const canvas = $('canvas'), ctx = canvas.getContext('2d')
 const w = canvas.width, h = canvas.height, frames = [0,0], fps=25, lastFrame=749
@@ -202,7 +173,6 @@ function setLanguage(code) {
   $$('[data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)))
   $$('[data-label]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.label)))
   $$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
-  advance.textContent=t(['startTask','finishTask','again'][stage])
   playButton.setAttribute('aria-label',t(playing?'pause':'play'))
   try{localStorage.setItem('lang',lang)}catch{}
   document.dispatchEvent(new Event('portfolio:language'))

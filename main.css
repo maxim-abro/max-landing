@@ -82,7 +82,7 @@ h2{font-size:clamp(2.9rem,5vw,5.25rem);line-height:1.07;letter-spacing:-.065em}
 .project:hover .project-title{color:var(--primary)}
 .project .mono{font-size:.89rem;color:var(--primary);letter-spacing:-.022em}
 .demo{background:linear-gradient(125deg,#0f1822,#0a1018);border:1px solid #253342;border-radius:1.25rem;padding:1.6rem;box-shadow:0 20px 70px #0003;overflow:hidden}
-.demo-title,.demo-title>span,.controls,.inspector>div,.small,.streams{display:flex;align-items:center;gap:.7rem}
+.demo-title,.demo-title>span,.controls,.small,.streams{display:flex;align-items:center;gap:.7rem}
 .demo-title,.small{justify-content:space-between}
 .demo-title{margin-bottom:1rem}
 .demo-title>span:first-child{font-weight:700;letter-spacing:-.035em;font-size:1.15rem}
@@ -100,10 +100,10 @@ h2{font-size:clamp(2.9rem,5vw,5.25rem);line-height:1.07;letter-spacing:-.065em}
 .small{color:#a1b4c6;font-size:.8rem}
 .task button{color:var(--primary);border:1px solid #2c6559;border-radius:.4rem;background:#10383188;padding:.42rem .25rem;width:100%;font-size:.875rem}
 .task button:hover{background:#185449}
-.inspector{display:grid;margin-top:1.1rem;gap:.25rem;font-size:.88rem}
-.inspector>div{align-items:baseline;color:#c3d1db}
-.inspector span{width:2.7rem;flex:none;color:var(--primary)}
-.inspector code{overflow-wrap:anywhere}
+
+
+
+
 .streams{gap:.7rem;color:#a8b1c2}
 .streams button{font-size:.92rem;padding:.45rem .8rem;border:1px solid #273444;border-radius:1rem}
 canvas{display:block;width:100%;border-radius:.5rem;aspect-ratio:1056 / 432}
@@ -205,9 +205,9 @@ footer{padding-block:2rem;border-top:1px solid var(--rule);display:flex;justify-
   .task{padding:.48rem .3rem}
   .task b{font-size:.83rem}
   .task button{font-size:.8rem;min-height:2.25rem}
-  .small,.inspector{font-size:.76rem}
-  .inspector>div{gap:.3rem}
-  .inspector span{width:1.7rem}
+  .small{font-size:.76rem}
+
+
   .streams button{font-size:.84rem;padding:.35rem .5rem}
   .streams{gap:.35rem}
   .controls{gap:.35rem}
