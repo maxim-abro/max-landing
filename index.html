@@ -11,9 +11,12 @@
   <link rel="stylesheet" href="main.css">
   <script defer src="stack.js"></script>
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="extras.css">
   <script defer src="main.js"></script>
   <script defer src="crm.js"></script>
   <script defer src="journey.js"></script>
+  <script defer src="racing.js"></script>
+  <script defer src="terminal.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -27,6 +30,9 @@
    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
    <symbol id="frame" viewBox="0 0 24 24"><path d="M4 5v14l11-7Z M19 5v14"/></symbol>
    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.6 7M3 3v7h7"/></symbol>
+   <symbol id="shell-icon" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8-1h6" stroke-width="2.2"/></symbol>
+   <symbol id="dismiss" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+   <symbol id="checkers" viewBox="0 0 24 24"><path d="m4 22 3-19m-.2 1.6C11 1 16 9 22 4l-1.6 10c-6 5-11-3-15 1"/><path d="m7 5 5-.3-.8 4.9H6zm4.2 4.6 4.9 1-.7 4.8-4.9-1zm5.7-4.1 5-.7-.8 5-5 .8z" fill="currentColor" stroke="none"/></symbol>
    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
   </svg>
   <main>
@@ -47,6 +53,9 @@
             <span aria-hidden="true">/</span>
             <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
           </div>
+          <button type="button" class="terminal-trigger" aria-haspopup="dialog" aria-controls="terminal" aria-label="Терминал" data-label="terminalTitle" aria-keyshortcuts="` ~ ё">
+            <svg class="icon" aria-hidden="true"><use href="#shell-icon"/></svg>
+          </button>
           <a class="github" href="https://github.com/maxim-abro" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <svg class="icon"><use href="#github"/></svg><span>GitHub</span>
           </a>
@@ -184,14 +193,22 @@
           <a class="try-crm" href="#journey" data-t="seeRoute">Посмотреть маршрут</a>
         </article>
         <article class="interest">
-          <div class="print"><img src="assets/racing.svg" width="680" height="420" alt=""></div>
+          <button type="button" class="print racing-cover" data-race="telemetry" aria-label="Открыть телеметрию Формулы-1" data-label="openRace" aria-haspopup="dialog" aria-controls="racing">
+            <img src="assets/racing.svg" width="680" height="420" alt="">
+            <span class="race-badge"><svg class="icon" aria-hidden="true"><use href="#checkers"/></svg> Roxy Racing</span>
+          </button>
           <h3 data-t="racingTitle">Формула-1</h3>
           <p data-t="racingText">Болею за Red Bull Racing. Люблю гонки, в которых интрига держится до последнего круга, а всё может решить один пит-стоп.</p>
+          <div class="race-links">
+            <button type="button" class="try-crm" data-race="telemetry" aria-haspopup="dialog" aria-controls="racing" data-t="telemetry">Телеметрия</button>
+            <button type="button" class="try-crm" data-race="start" aria-haspopup="dialog" aria-controls="racing" data-t="reaction">Старт на реакцию</button>
+          </div>
         </article>
         <article class="interest">
           <div class="print"><img src="assets/gamepad.svg" width="680" height="420" alt=""></div>
           <h3 data-t="gamesTitle">Видеоигры</h3>
           <p data-t="gamesText">Играю в World of Warcraft. Хочу написать свой аддон, чтобы собирать статистику персонажа и смотреть её на отдельном сайте.</p>
+          <button type="button" class="try-crm" id="secret-link" aria-haspopup="dialog" aria-controls="terminal" data-t="secretLink">Найти пасхалки</button>
         </article>
       </div>
     </section>
@@ -247,5 +264,94 @@
       <footer class="wrap"><span>© <span id="year">2026</span> <span data-t="full">Максим Абросимов</span></span><a href="#about" data-t="top">Наверх</a></footer>
     </section>
   </main>
+  <dialog id="terminal" class="overlay" aria-labelledby="terminal-label">
+    <header class="window-head">
+      <svg class="icon" aria-hidden="true"><use href="#shell-icon"/></svg>
+      <h2 id="terminal-label" data-t="terminalTitle">Терминал</h2>
+      <span class="terminal-path mono">~/max-landing</span>
+      <button type="button" class="window-close" aria-label="Закрыть" data-label="dismiss"><svg class="icon"><use href="#dismiss"/></svg></button>
+    </header>
+    <div class="shell-screen mono">
+      <div class="shell-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form class="shell-prompt">
+        <label for="command" dir="ltr">max<span>@dev</span> <b>~</b> $</label>
+        <input id="command" aria-label="Команда" data-label="command" type="text" spellcheck="false" maxlength="160" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="go" autofocus>
+        <button type="submit" aria-label="Выполнить" data-label="execute"><svg class="icon" viewBox="0 0 24 24"><path d="M20 5v10H5m5-5-5 5 5 5"/></svg></button>
+      </form>
+    </div>
+    <div class="shell-shortcuts mono" role="group" data-label="quick" aria-label="Быстрые команды"></div>
+  </dialog>
+  <dialog id="racing" class="overlay" aria-labelledby="race-label">
+    <header class="window-head race-head">
+      <div class="race-num">4</div>
+      <h2 id="race-label">Roxy Racing</h2>
+      <button type="button" class="window-close" aria-label="Закрыть" data-label="dismiss"><svg class="icon"><use href="#dismiss"/></svg></button>
+    </header>
+    <div class="race-tabs" role="tablist" aria-label="Формула-1" data-label="racingTitle">
+      <button type="button" id="tab-telemetry" role="tab" aria-selected="true" aria-controls="telemetry" data-t="telemetry">Телеметрия</button>
+      <button type="button" id="tab-start" role="tab" aria-selected="false" aria-controls="start" data-t="reaction" tabindex="-1">Старт на реакцию</button>
+    </div>
+    <section id="telemetry" role="tabpanel" aria-labelledby="tab-telemetry">
+      <div class="race-hero">
+        <img loading="lazy" src="assets/roxy-racing.webp" alt="Roxy Racing № 4" width="2172" height="724">
+        <div class="dash">
+          <div class="dash-row">
+            <div><strong id="speed">000</strong><small data-t="kmh">км/ч</small></div>
+            <div><strong id="gear">8</strong><small data-t="gearLabel">передача</small></div>
+          </div>
+          <div class="rpm-track"><div id="rpm-bar"></div></div>
+          <div class="rpm-label mono"><span>RPM</span><b id="rpm">00000</b></div>
+        </div>
+      </div>
+      <div class="lap-grid">
+        <div class="circuit">
+          <div class="lap-label"><b>Emerald Circuit</b><span data-t="simulated">Симуляция</span></div>
+          <svg viewBox="0 0 360 162" role="img" aria-label="Карта трассы" data-label="circuit">
+            <defs>
+              <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".75" fill="#4a6374" opacity=".6"/></pattern>
+            </defs>
+            <rect width="360" height="162" fill="url(#grid)"/>
+            <g stroke-linecap="round" fill="none">
+              <g stroke="#01060d" stroke-width="13"><path id="race-line" d="M150 140 H303 C340 140 351 122 329 98 L305 72 C293 59 291 47 299 34 Q310 12 285 16 L222 28 C194 33 192 61 176 65 C156 70 145 46 122 47 Q109 47 97 55 L63 79 C52 87 36 83 32 66 L26 41 C22 26 10 34 14 49 L31 119 Q36 140 61 140 Z"/></g>
+              <use href="#race-line" stroke="#59778a" stroke-width="7"/>
+              <use href="#race-line" id="lap-trail" stroke="#53efbe" stroke-width="6"/>
+              <path d="M150 130v20" stroke="#f8fcff" stroke-width="2.5"/>
+            </g>
+            <circle id="car-halo" r="13" fill="#53efbe" opacity=".23"/>
+            <circle id="car-dot" r="6" fill="#051c1e" stroke="#81ffd6" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="lap-data">
+          <div class="lap-label"><b data-t="lapTime">Время круга</b><span class="mono" id="sector">S1</span></div>
+          <div id="lap-clock" class="mono">0:00.000</div>
+          <div class="pedal gas"><span data-t="gas">Газ</span><div><i></i></div><b class="mono"></b></div>
+          <div class="pedal brake"><span data-t="brake">Тормоз</span><div><i></i></div><b class="mono"></b></div>
+        </div>
+      </div>
+      <div class="lap-controls">
+        <button type="button" id="lap-play" class="icon-button" aria-label="Пауза"><svg class="icon"><use href="#pause"/></svg></button>
+        <button type="button" id="lap-reset" class="icon-button" data-label="restartLap" aria-label="В начало круга"><svg class="icon"><use href="#restart"/></svg></button>
+        <input type="range" min="0" max="1000" step="1" value="0" aria-label="Позиция на круге" data-label="lapPosition" id="lap-seek">
+        <span class="mono" id="lap-length"></span>
+        <button type="button" id="lap-rate" class="mono" data-label="lapRate" aria-label="Скорость воспроизведения">1×</button>
+      </div>
+    </section>
+    <section id="start" role="tabpanel" aria-labelledby="tab-start" hidden>
+      <div class="start-pad" data-phase="ready">
+        <div class="starting-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="reaction-message" role="status" aria-atomic="true">
+          <h3 id="signal"></h3>
+          <p id="race-note"></p>
+        </div>
+        <button type="button" id="launch" aria-describedby="race-note"></button>
+        <div class="race-input-tip" data-t="raceTip">Кнопка или пробел</div>
+      </div>
+      <div class="race-stats">
+        <div><span data-t="lastTime">Последний старт</span><b id="recent-result"></b></div>
+        <div><span data-t="bestTime">Личный рекорд</span><b id="best-result"></b></div>
+        <div><span data-t="averageTime">Среднее за 5</span><b id="average-result"></b></div>
+      </div>
+    </section>
+  </dialog>
 </body>
 </html>

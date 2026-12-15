@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 32" shape-rendering="crispEdges">
+  <g fill="#e2a35d">
+    <path d="M7 16h14v-3h4V6h10v5h5v5h-3v2h-7v9h-5v-6H14v5h-6v-8H6v-2Z"/>
+    <path d="M8 16H5v-2H3v-4h3v3h3v3Z">
+      <animateTransform attributeName="transform" type="rotate" values="0 8 17;32 8 17;0 8 17" dur=".45s" repeatCount="5"/>
+    </path>
+  </g>
+  <path d="M9 22h3v5h-2v-3H9zm11-2h3v6h-3zM20 6h7v8h-4v-3h-3z" fill="#9d5a39"/>
+  <path d="M27 5h6v2h-6zm4 8h7v3h-3v2h-5v4h-3v-6h4zm-21 7h15v2H10zm-2 5h6v2H8zm17 0h5v2h-5z" fill="#ffe4ba"/>
+  <path d="M31 9h2v2h-2zm7 2h3v3h-3z" fill="#04111d"/>
+  <path d="M22 14h8v3h-8zm4 3h3v2h-3z" fill="#42eab7"/>
+  <path d="M34 17h3v3h-3zM10 5h2V3h3v2h2V3h3v4h-2v2h-2v2h-2V9h-2V7h-2z" fill="#ff6379"/>
+</svg>

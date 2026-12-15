@@ -1,12 +1,19 @@
 const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 const textRU = {
+  openRace:'Открыть телеметрию Формулы-1',dismiss:'Закрыть',command:'Команда',execute:'Выполнить',quick:'Быстрые команды',circuit:'Карта трассы',
+  lapPosition:'Позиция на круге',lapRate:'Скорость воспроизведения',restartLap:'В начало круга',
   nav:'Навигация',menu:'Меню',tech:'Технологии',reset:'Сбросить',canvas:'Анимация горного пейзажа',
   timeline:'Позиция видео',previous:'Предыдущий кадр',next:'Следующий кадр',play:'Воспроизвести',pause:'Пауза',
   startTask:'Начать',finishTask:'Завершить',again:'Вернуть',copy:'Скопировать почту',copied:'Почта скопирована',title:document.title
 }
 for(const el of $$('[data-t]')) textRU[el.dataset.t]=el.textContent
 const textEN = {
+  openRace:'Open Formula 1 telemetry',dismiss:'Close',command:'Command',execute:'Run',quick:'Quick commands',circuit:'Circuit map',
+  lapPosition:'Lap position',lapRate:'Playback speed',restartLap:'Restart lap',
+  telemetry:'Telemetry',reaction:'Reaction test',terminalTitle:'Terminal',secretLink:'Find Easter eggs',
+  kmh:'km/h',gearLabel:'gear',gas:'Throttle',brake:'Brake',lapTime:'Lap time',simulated:'Simulation',
+  raceTip:'Tap the button or press Space',lastTime:'Last start',bestTime:'Personal best',averageTime:'Last 5 avg.',
   nav:'Navigation',menu:'Menu',about:'About',projects:'Projects',stack:'Stack',contacts:'Contact',
   story:'My story',hobbies:'Hobbies',storyTag:'// Career',storyTitle:'My story',
   crmTitle:'Sales CRM',crmLead:'At Digital Economy League I built a reusable CRM table. In this demo you can customize columns, filter deals and export the results to CSV. Open a deal to try both roles in a contract review.',
