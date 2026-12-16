@@ -174,6 +174,7 @@
   })
   function language(code) {
     document.documentElement.lang = code
+    document.dispatchEvent(new Event('portfolio:language'))
     document.title = tr('Статистика разработчика · Максим Абросимов','Developer stats · Maxim Abrosimov')
     for (const button of langButtons) button.setAttribute('aria-pressed',String(button.lang===code))
     for (const label of labels) label.textContent = label.dataset[code]

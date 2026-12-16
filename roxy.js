@@ -164,6 +164,7 @@
       pup.classList.toggle('running', run > 0 && run < 1)
     }, () => {
       cheer(15)
+      window.portfolioAwards?.track('fetch')
       rest()
       status.textContent = local('Рокси принесла мяч!','Roxy brought the ball back!')
     })
@@ -336,6 +337,7 @@
     if (mode === 'walk' || mode === 'delivery') summon()
     else if (mode === 'ready') {
       cheer(10)
+      window.portfolioAwards?.track('pet')
       stroke()
     }
   })

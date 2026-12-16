@@ -144,10 +144,12 @@
   find('#lap-reset').addEventListener('click',()=>{position=0;drawLap()})
   seek.addEventListener('input',()=>{
     togglePlay(false)
+    window.portfolioAwards?.track('lap')
     position = Math.min(Number(seek.value),lap.duration)
     drawLap()
   })
   rate.addEventListener('click',()=>{
+    window.portfolioAwards?.track('lap')
     speedFactor = speedFactor===4 ? 1 : speedFactor*2
     rate.textContent = speedFactor+'×'
     rate.setAttribute('aria-label',local('Скорость воспроизведения','Playback speed')+' '+rate.textContent)
@@ -235,6 +237,7 @@
     const record = !best || time<best
     if (record) best=time
     results = [...results.slice(-4),time]
+    window.portfolioAwards?.track('race')
     try { localStorage.setItem(statsKey,JSON.stringify({best,results})) } catch {}
     message('result',format(time),record ? local('Новый личный рекорд!','New personal best!') :
       time===best ? local('Повторил рекорд!','Matched your best!') : local('До рекорда не хватило ','Off your best by ')+format(time-best),

@@ -8,6 +8,8 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="main.css">
   <link rel="stylesheet" href="stats.css">
+  <link rel="stylesheet" href="achievements.css">
+  <script defer src="achievements.js"></script>
   <script defer src="stats-data.js"></script>
   <script defer src="stats.js"></script>
 </head>
@@ -15,6 +17,7 @@
   <header class="wrap stats-header">
     <a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="34" alt="">max<span>.</span>dev</a>
     <a class="return" href="index.html" data-en="← Portfolio">← В портфолио</a>
+    <button type="button" class="xp-trigger" data-awards aria-haspopup="dialog" aria-label="Достижения" hidden></button>
     <div class="languages" role="group" aria-label="Language">
       <button type="button" lang="ru" aria-pressed="true" aria-label="Русский">RU</button><span>/</span>
       <button type="button" lang="en" aria-pressed="false" aria-label="English">EN</button>
@@ -67,7 +70,7 @@
       <p class="source" data-en="All authors on the default branches of public repositories owned by maxim-abro. Days are counted in UTC. Select a month to explore.">Учтены коммиты всех авторов в основных ветках публичных репозиториев maxim-abro. Дни считаются по UTC. Выбери месяц, чтобы увидеть подробности.</p>
     </section>
     <section class="achievements">
-      <h2 data-en="Career highlights">Достижения</h2>
+      <h2 data-en="Career highlights">Достижения в карьере</h2>
       <div class="highlights">
         <div><b>15+</b><p data-en="modules in the CRM where I designed the frontend for new features">модулей в CRM, где я проектировал фронтенд новых функций</p></div>
         <div><b>100+</b><p data-en="unit and component tests I wrote with Vitest">юнит- и компонентных тестов я написал на Vitest</p></div>

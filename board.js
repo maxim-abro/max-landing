@@ -93,6 +93,8 @@
     timer = playing ? setTimeout(() => show(index+1,true), 1100) : null
   }
   function record(method,task,previous) {
+    if (method === 'POST') window.portfolioAwards?.track('create')
+    if (method === 'PATCH' && task.status === 'done') window.portfolioAwards?.track('done')
     request = {method,...task,previous}
     el('.flow-result').textContent = method+' /tasks'+(method==='POST' ? '' : '/'+task.id)+'  ·  WEB-'+task.id+' → '+task.status
     const autoplay = !reduced.matches && method !== 'GET'

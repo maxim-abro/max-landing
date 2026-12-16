@@ -38,6 +38,7 @@
     const place = places[index]
     const direction = index < current ? -1 : 1
     current = index
+    if (visible) window.portfolioAwards?.track('route', current)
     strip.style.setProperty('--progress', index * 100 / last + '%')
     // The SVG tyres are 46 units across in a 300-unit viewBox.
     if (!refresh && car.offsetWidth) {
@@ -76,6 +77,13 @@
     buttons[to].focus({preventScroll:true})
     travel(to)
   })
+
+  // Only count stops while the illustration is actually on screen.
+  let visible = false
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.35
+    if (visible && current >= 0) window.portfolioAwards?.track('route', current)
+  }, {threshold:0.35}).observe(scenes)
 
   let pending = false
   function sync() {

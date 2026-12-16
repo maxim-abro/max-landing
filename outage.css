@@ -1,0 +1,83 @@
+/* The incident is a native modal. Closing it also removes the page effects. */
+html:has(#outage[open]){overflow:hidden}
+body:has(#outage[open]:not(.restored)) main{animation:incident-shift 4.1s steps(1) infinite}
+@keyframes incident-shift{
+  0%,35%,39%,91%,95%{transform:none}
+  36%,92%{transform:translateX(-6px) skewX(.04deg)}
+  38%,94%{transform:translateX(4px)}
+}
+#outage{--signal:#ff6478;--wash:#ff3755;--runner:clamp(5rem,13dvh,8.35rem);padding:0;border:0;inset:0;position:fixed;width:100%;height:100dvh;max-height:none;max-width:none;overflow:auto;overscroll-behavior:contain;background:transparent;color:var(--ink)}
+#outage.restored{--signal:#57efba;--wash:#36e79d}
+#outage::backdrop{background:radial-gradient(ellipse at 50% 40%,#08070dc4 20%,#2d000cc7 88%),repeating-linear-gradient(0deg,#ff43541a 0 1px,transparent 1px 5px)}
+#outage.restored::backdrop{background:#010a10cf;backdrop-filter:blur(5px)}
+.incident-stage{min-height:100%;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;padding:1.6rem .87rem .6rem}
+.incident-card{width:min(100%,32.5rem);border-radius:1.24rem;border:1px solid color-mix(in srgb,var(--wash) 47%,#18202e);background:radial-gradient(ellipse at 100% 10%,color-mix(in srgb,var(--wash) 13%,transparent),transparent 58%),#0e111a;box-shadow:0 20px 85px #000b,0 0 114px color-mix(in srgb,var(--wash) 19%,transparent);overflow:hidden}
+.incident-bar,.incident-status,.incident-action,.incident-graph{display:flex;align-items:center}
+.incident-bar{gap:.9rem;padding:.76rem 1.15rem;border-bottom:1px solid var(--rule);font:.76rem var(--mono)}
+.incident-bar .window-close{width:2.1rem;height:2.1rem}
+.incident-bar .window-close:hover{color:var(--signal);border-color:var(--signal);background:#ffffff07}
+.incident-status{gap:.62rem;text-transform:uppercase;letter-spacing:.025em;color:var(--signal)}
+.incident-status:before{content:"";width:.47rem;height:.47rem;flex:none;border-radius:100%;background:currentColor;box-shadow:0 0 12px currentColor;animation:incident-led 1.6s ease-in-out infinite alternate}
+@keyframes incident-led{to{opacity:.55}}
+.incident-demo{margin-left:auto;color:#bec4d0}
+.incident-body{padding:clamp(1rem,3.8vw,1.9rem)}
+.incident-graph{color:var(--signal);gap:1.3rem}
+.incident-graph strong{font:700 clamp(3.2rem,10vw,5.2rem)/1 Space,Inter,sans-serif;letter-spacing:-.065em}
+#outage:not(.restored) .incident-graph strong{animation:incident-error 3s steps(1) infinite}
+@keyframes incident-error{
+  0%,8%,63%,70%{text-shadow:none;transform:none}
+  3%,65%{text-shadow:-4px 2px #5effef9a,4px -2px #ff333f8a;transform:translateX(-2px)}
+  5%,68%{text-shadow:3px -3px #739bffab,-4px 2px #ff384aaf;transform:translateX(2px)}
+}
+.incident-graph svg{flex:1;min-width:0;height:3.85rem;fill:none;stroke:currentColor;stroke-width:2;background-image:linear-gradient(#cadbff12 1px,transparent 1px),linear-gradient(90deg,#cadbff12 1px,transparent 1px);background-size:1.28rem 1.28rem}
+.incident-graph path{filter:drop-shadow(0 0 4px var(--signal));vector-effect:non-scaling-stroke}
+.incident-success,.restored :is(.incident-failure,.incident-action .icon),#outage:not(.restored) .incident-kit{display:none}
+.restored .incident-success{display:block}
+#outage-title{font-size:clamp(1.37rem,5.6vw,2.1rem);letter-spacing:-.052em;line-height:1.16;margin:.93rem 0 .4rem}
+#outage-message{font-size:clamp(.88rem,2.78vw,1rem);line-height:1.5;color:#c1c6d3}
+.incident-log{margin:1.15rem 0;min-height:7.8em;padding:1em 1.18em;font:clamp(.65rem,2.8vw,.854rem)/1.9 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.74rem;border:1px solid #ffffff1a;background:#06080ee6;color:var(--signal)}
+.incident-log div:first-child{color:#c6cedb}
+.incident-log div:last-child:after{content:'_';opacity:.78}
+.incident-action{width:100%;border-radius:.72rem;gap:.55rem;justify-content:center;background:var(--signal);min-height:3.2rem;font-weight:700;color:#0b0c14;letter-spacing:-.03em}
+.incident-action:hover{background:color-mix(in srgb,var(--signal),white 16%)}
+#outage :focus-visible{outline-color:var(--signal);outline-offset:3px}
+.incident-lane{width:min(94vw,80rem);position:relative;margin:1.1rem 0 .6rem;height:calc(var(--runner)*.75);border-bottom:1px dashed color-mix(in srgb,var(--signal) 28%,transparent)}
+.incident-dog{position:absolute;width:var(--runner);bottom:0;left:calc(50% - var(--runner) / 2)}
+.incident-dog.running{animation:incident-dash 5.2s linear infinite}
+.incident-dog.running:before{content:"!!";position:absolute;left:33%;top:0;color:#ff8c76;font:700 1.28rem/1 var(--mono);text-shadow:0 0 7px #ff3359;transform:rotate(-12deg)}
+.incident-dog.happy{animation:incident-return .86s ease-out}
+.incident-dog .roxy-nod{animation:none}
+@keyframes incident-dash{
+  0%,100%{left:calc(50% - var(--runner)/2);transform:scaleX(1)}
+  24.9%{left:calc(100% - var(--runner));transform:scaleX(1)}
+  25.1%{left:calc(100% - var(--runner));transform:scaleX(-1)}
+  74.9%{left:0;transform:scaleX(-1)}
+  75.1%{left:0;transform:scaleX(1)}
+}
+@keyframes incident-return{from{transform:translateX(-45vw)}}
+@media(max-width:440px){
+  .incident-bar{padding:.75rem;gap:.52rem;font-size:clamp(.58rem,2.6vw,.7rem)}
+  .incident-status{gap:.4rem}
+  .incident-graph svg{height:2.95rem}
+  .incident-log{padding:1em .72em}
+}
+@media(max-height:620px){
+  #outage{--runner:4.7rem}
+  .incident-stage{padding-block:.6rem}
+  .incident-bar{padding-block:.4rem}
+  .incident-body{padding-block:1rem}
+  .incident-graph strong{font-size:2.85rem}
+  .incident-graph svg{height:2.45rem}
+  #outage-title{margin-top:.34rem;font-size:1.45rem}
+  .incident-log{margin-block:.65rem;min-height:6.5em;line-height:1.5}
+  .incident-lane{margin:.5rem 0}
+}
+@media(max-height:450px) and (min-width:560px){
+  .incident-card{width:min(94vw,48rem)}
+  .incident-body{display:grid;grid-template-columns:1fr 1fr;gap:.62rem 1rem;align-items:center;padding:1rem}
+  .incident-log{grid-area:1/2/3/3;margin:0;font-size:clamp(.6rem,1.64vw,.81rem);align-self:stretch}
+  .incident-action{grid-column:2;min-height:2.6rem}
+  .incident-lane{width:40%;margin:-4rem 48% .4rem 0}
+  #outage-message{font-size:.77rem}
+  #outage-title{margin-top:0;font-size:1.21rem}
+}

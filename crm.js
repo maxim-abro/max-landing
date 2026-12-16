@@ -160,6 +160,7 @@
 
   panel.addEventListener('input',event=>{
     if (event.target.type==='checkbox') return updateColumns()
+    if (event.target.value.trim()) window.portfolioAwards?.track('crm')
     page = 0
     render()
   })

@@ -13,6 +13,7 @@
     about:local('Обо мне','About me'),skills:local('Мой стек','Technology stack'),
     experience:local('Карьера','Career'),projects:local('Интерактивные проекты','Interactive demos'),
     'roxy help':local('Проделки Рокси','Roxy’s tricks'),
+    achievements:local('Мои достижения и уровень','My achievements and level'),
     stats:local('Статистика разработчика','Developer stats'),
     github:'GitHub',contact:local('Контакты','Contact details'),resume:local('Скачать резюме в TXT','Download résumé as TXT'),
     f1:local('Телеметрия болида','Race telemetry'),start:local('Игра на реакцию','Reaction game'),
@@ -22,13 +23,16 @@
   const commands = ['help','whoami','history',...Object.keys(description())]
   const history = []
   let index = 0, draft = '', rainTimer, rain, greeted = false
-  const found = new Set()
   const clues = {
     roxy:()=>local('Как зовут собаку Макса? Ответ есть в названии гоночной команды.','What’s the name of Max’s dog? Look at the racing team name.'),
     '4':()=>local('Введи номер болида Roxy Racing.','Enter the Roxy Racing car number.'),
     wow:()=>local('Три буквы любимой игры Макса в Азероте.','The three-letter abbreviation for Max’s favorite game set in Azeroth.'),
-    matrix:()=>local('Как по-английски называется фильм с Нео и зелёным дождём из кода?','Name the movie with Neo and the falling green code.')
+    matrix:()=>local('Как по-английски называется фильм с Нео и зелёным дождём из кода?','Name the movie with Neo and the falling green code.'),
+    'deploy friday':()=>local('Самый рискованный день для релиза. Введи deploy и название этого дня по-английски.', 'The riskiest day for a release. Type deploy followed by the name of that weekday.')
   }
+  const secrets = window.portfolioAwards?.secrets || Object.keys(clues)
+  const found = () => secrets.filter(key=>window.portfolioAwards?.has('secrets',key))
+  const score = () => found().length+' / '+secrets.length
   function element(tag, parent, text, style) {
     const node = document.createElement(tag)
     if (style) node.className = style
@@ -66,8 +70,16 @@
     line(local('↑ ↓  история    Tab  дополнить    Esc  выйти','↑ ↓  history    Tab  complete    Esc  close'),'shell-muted')
   }
   function hint() {
-    const next = ['roxy','4','wow','matrix'].find(key=>!found.has(key))
-    line(local('Пасхалки  ','Easter eggs  ')+found.size+' / 4','shell-success')
+    const known = found()
+    const next = secrets.find(key=>!known.includes(key))
+    line(local('Пасхалки  ','Easter eggs  ')+score(),'shell-success')
+    if (known.length) {
+      const row = line(local('Повторить  ','Replay  '))
+      for (const key of known) {
+        keyButton(row,key)
+        row.append('  ')
+      }
+    }
     if(!next) {
       line(local('Все секреты найдены. Добро пожаловать в команду Roxy Racing!','Secrets unlocked. Welcome to Roxy Racing!'))
       keyButton(line(),'start',local('На старт','Go racing'))
@@ -101,9 +113,13 @@
     rainTimer=setTimeout(stopRain,5600)
   }
   function unlock(key) {
-    if(!found.has(key)) {
-      found.add(key)
-      line(local('Секрет найден  ','Secret found  ')+found.size+' / 4','shell-success')
+    if(!found().includes(key)) {
+      window.portfolioAwards?.track('secrets',key)
+      line(local('Секрет найден  ','Secret found  ')+score(),'shell-success')
+    }
+    if (key==='deploy friday') {
+      panel.close()
+      document.dispatchEvent(new Event('portfolio:outage'))
     }
     if (key==='roxy') {
       const row = line(undefined,'roxy-egg')
@@ -164,7 +180,12 @@
       return
     }
     switch(cmd) {
+      case 'achievements':
+        panel.close()
+        window.portfolioAwards?.open()
+        break
       case 'help': {
+        window.portfolioAwards?.track('help')
         const list=line(undefined,'shell-help')
         for (const [command,meaning] of Object.entries(description())) {
           keyButton(list,command)
@@ -277,7 +298,7 @@
       resumeURL = null
     }
     shortcuts.replaceChildren()
-    for(const cmd of ['help','whoami','skills','projects','stats','f1','hint','clear']) keyButton(shortcuts,cmd)
+    for(const cmd of ['help','whoami','skills','projects','stats','achievements','f1','hint','clear']) keyButton(shortcuts,cmd)
     log.replaceChildren()
     greeted=false
   }
